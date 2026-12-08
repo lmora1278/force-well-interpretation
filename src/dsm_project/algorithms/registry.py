@@ -10,6 +10,7 @@ from dsm_project.algorithms.student.classification_tree import GiniTreeClassifie
 from dsm_project.algorithms.student.linear_regression import LectureLinearRegressor
 from dsm_project.algorithms.student.logistic_regression import BatchLogisticClassifier
 from dsm_project.algorithms.student.neighbors import KNNClassifier
+from dsm_project.algorithms.student.neural_network import BinaryMLPClassifier
 from dsm_project.algorithms.student.regression_tree import SquaredErrorTreeRegressor
 
 EstimatorFactory = Callable[..., Any]
@@ -20,6 +21,7 @@ EstimatorFactory = Callable[..., Any]
 STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
     "batch_linear_regression": BatchLinearRegressor,
     "batch_logistic_regression": BatchLogisticClassifier,
+    "binary_mlp": BinaryMLPClassifier,
     "gini_tree_classifier": GiniTreeClassifier,
     "knn_classifier": KNNClassifier,
     "lecture_linear_regression": LectureLinearRegressor,
