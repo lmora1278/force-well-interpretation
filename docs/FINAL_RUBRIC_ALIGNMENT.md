@@ -33,7 +33,7 @@ references, not substitutes for the required implementations.
 | --- | --- | --- |
 | Linear regression | Custom implementation; 01-sonic-regression | Audit types/docstrings and preserve mathematical/reference tests |
 | Logistic regression | Custom implementation; 02-sandstone-classification | Audit types/docstrings and API contracts |
-| Neural network | Not implemented for this project | Small one-hidden-layer classifier with explicit forward/backpropagation; 06-classification-comparison |
+| Neural network | Custom binary MLP and gradient tests; NEURAL_NETWORK.md | Small one-hidden-layer classifier with explicit forward/backpropagation; 06-classification-comparison |
 | K-nearest neighbors | Custom classifier and correctness tests; CLASSIFICATION_METHODS.md | Deterministic distance/voting classifier, bounded query batches; 06-classification-comparison |
 | Classification tree | Custom Gini classifier and correctness tests; CLASSIFICATION_METHODS.md | Greedy Gini splits, majority/probability leaves and stopping rules; 06-classification-comparison |
 | Regression tree | Custom implementation; 03-tree-comparison | Retain and audit API, validation and type hints |

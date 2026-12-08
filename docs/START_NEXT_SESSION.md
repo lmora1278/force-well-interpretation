@@ -1,12 +1,11 @@
 # Resume the FORCE project
 
 Open force-well-interpretation in VS Code. Read SESSION_CHECKPOINT.md and
-FINAL_RUBRIC_ALIGNMENT.md. Check branch, working-tree and merge status first.
-Current milestone: feature/classification-tree-knn.
+FINAL_RUBRIC_ALIGNMENT.md. Check branch, saved changes and merge status first.
+Current milestone: feature/neural-network.
 
-After saving and merging this milestone, implement the small neural network
-and joint classification comparison notebook. The two new classifiers have
-correctness tests, but no field evaluation in this milestone. Continue the
-remaining required ensembles and unsupervised methods in the alignment plan.
-Do not run held-out evaluation until the expanded protocol is committed;
-preserve the existing local v1 models.
+After merging, build the joint classification notebook and experiment runner
+using logistic regression, Gini tree, KNN and the small neural network. Use
+identical bounded development samples and training-only preprocessing. Inspect
+the relevant course notebooks for the applied explanation. Do not run the old
+final-scoring command or overwrite existing v1 artifacts.
