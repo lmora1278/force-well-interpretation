@@ -1,28 +1,30 @@
 # Session checkpoint
 
 Updated December 8, 2026. Owner: Liam Mora.
-Branch: feature/neural-network; based on merged classifier milestone c80480a.
+Branch: feature/classification-comparison; based on neural-network merge d08c8ea.
 
 ## Current state
 
-- Added a custom single-hidden-layer binary neural network and registry entry.
-- Mathematical tests cover all parameter gradients, simultaneous updates,
-  nonlinear learning, numerical stability and API contracts.
-- NEURAL_NETWORK.md documents the model, source references and limitations.
-- No FORCE model fitting or reserved-well scoring in this milestone.
-- Existing local data, notebooks and v1 artifacts remain preserved.
-- Required algorithms and applied notebook coverage are still incomplete.
+- Added a shared-sample development classifier experiment and notebook 06.
+- Compared logistic regression, Gini tree, KNN and neural network with the prior
+  baseline on 5,800 training and 2,000 validation observations, capped at 100/well.
+- KNN led sampled balanced accuracy (.758) but had poor log loss (.714).
+  Neural precision was higher (.646), with lower recall (.536) and no tolerance
+  convergence within 2,000 updates. No settings changed after this comparison.
+- Full interpretation and reproducibility details: CLASSIFICATION_COMPARISON.md.
+- Local outputs, sample identities, predictions and an executed notebook copy
+  are under ignored artifacts/force_classification. Source outputs are cleared.
+- Reserved test wells were not scored. Existing data and v1 artifacts preserved.
 
 ## Verification
 
-Full suite: 187 tests passed. Ruff checks passed. The two existing Starlette and Windows ZMQ warnings remain; no failures. Focused network and registry checks passed 24 tests before the full run.
+Full suite: 192 tests passed, including the clean-kernel comparison notebook. Ruff checks passed. The two existing Starlette/Windows ZMQ warnings remain. Reviewed the rendered comparison chart; no final-test scoring occurred.
 
 ## Next
 
-Save this milestone through commit/push and merge after CI passes. Next create
-the joint classification comparison notebook and a reproducible experiment
-runner. Compare logistic regression, tree, KNN and neural network on identical,
-bounded development rows, with whole-well partitions and training-only scaling.
-Record sampling and fixed settings; do not score the reserved wells. Continue
-ensemble and unsupervised requirements in FINAL_RUBRIC_ALIGNMENT.md afterward.
-Preserve v1 artifacts and commit the expanded protocol before final evaluation.
+Commit and push this milestone, then merge after CI passes. Next implement the
+required random forest and additional ensemble using custom regression trees,
+followed by notebook 07. Continue custom PCA, k-means and DBSCAN as mapped in
+FINAL_RUBRIC_ALIGNMENT.md. Required algorithm coverage remains incomplete.
+Revise and commit the expanded evaluation protocol before reserved scoring;
+preserve v1 and use new versioned artifacts for the expanded final candidates.

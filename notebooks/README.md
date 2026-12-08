@@ -62,3 +62,12 @@ Open 02-sandstone-classification.ipynb with the DSM Project kernel. It explains 
 ## FORCE robustness study
 
 05-robustness-analysis.ipynb compares fixed models across five overlapping whole-well development splits, with per-well and rock-type failures, eligibility coverage, and sandstone-screening limits. No final-test scoring or retuning occurs. Outputs are cleared; the executed review copy and figures are local under artifacts/force_robustness/.
+
+
+## FORCE classification comparison
+
+06-classification-comparison.ipynb compares logistic regression, a Gini tree,
+KNN and a small neural network on identical capped development samples. It
+explains the methods, ranking/threshold metrics, probability failures and
+well-level variation. Committed outputs are cleared; a verified executed copy
+is local under artifacts/force_classification/. See docs/CLASSIFICATION_COMPARISON.md.
