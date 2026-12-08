@@ -1,27 +1,29 @@
 # Session checkpoint
 
-Updated November 26, 2026. Owner: Liam Mora.
-Branch: feature/final-evaluation.
+Updated December 8, 2026. Owner: Liam Mora.
+Branch: feature/final-rubric-alignment, based on saved final-evaluation work df26913.
 
-## Completed
+## Current state
 
-- Final fitting code merged in 1234a2d; user created artifacts/force_final/v1.
-- Verified its integrity, 78 development wells, 20 excluded wells, 19,500
-  sampled observations per task, and convergence of all iterative fits.
-- Added final evaluator and synthetic scoring/report tests without opening real
-  held-out scores. It retains all eligible predictions and support/rock/well
-  metrics without fitting or changing selection.
-- Saved implementation and execution steps in FINAL_EVALUATION.md.
+- Earlier custom linear/logistic/tree code, notebooks and tests remain useful.
+- Final-evaluation code was committed/pushed on feature/final-evaluation.
+- Saved local v1 training artifact remains unchanged; no actual final-results
+  directory was found in the December 8 inspection. Do not open held-out scores.
+- Professor's new guide explicitly requires all listed algorithms, not just two
+  or three. Source text and revised evidence/implementation map are now saved.
+- Older plans carry a prominent amendment pointer; their historical details remain.
 
 ## Next
 
-Commit/push and merge after checks pass. Then pull main and run the documented
-final evaluation from a clean checkout, preserving the immutable v1 artifact.
-Inspect final results and prepare the model card and final narrative.
-API/UI, operational evidence, ownership, release and presentation still remain.
-The broader applicable-algorithm wording remains an open compliance item.
+Save/commit/push this alignment milestone. When opening a PR, review its base:
+this branch includes final-evaluation code if that earlier branch is not merged.
+Then implement classification tree and KNN using verified course references,
+followed by the neural network, ensemble and unsupervised requirements.
+Read FINAL_RUBRIC_ALIGNMENT.md for the complete ordering and notebook mapping.
+Do not run the old final-scoring command. Keep existing artifacts and the 20
+reserved wells untouched while revising the expanded pre-test protocol.
 
 ## Verification
 
-Training artifact integrity verified. Evaluator checks use synthetic data only.
-The real 20-well final test remains unscored. All 28 targeted evaluator, artifact and data-boundary tests passed in 6.52 seconds. Ruff and whitespace checks passed. The full notebook suite was not rerun for this additive evaluator milestone.
+Documentation-only milestone. Checked the supplied guide, registry, notebook
+inventory and local course-reference availability. No model fitting or scoring.

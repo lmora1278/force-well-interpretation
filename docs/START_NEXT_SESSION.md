@@ -1,8 +1,11 @@
 # Resume the FORCE project
 
-Open C:\Users\lmora\INDE577\force-well-interpretation in VS Code.
-Read docs/SESSION_CHECKPOINT.md and docs/FINAL_EVALUATION.md.
-Confirm feature/final-evaluation commit/push/merge status before actual scoring.
-The verified fitted artifact is artifacts/force_final/v1; do not overwrite it.
-Next run the committed evaluator, review the results and complete the final
-scientific report/model card. The product and operations work remains afterward.
+Open the force-well-interpretation repository in VS Code.
+Read docs/FINAL_RUBRIC_ALIGNMENT.md and docs/SESSION_CHECKPOINT.md first.
+Check branch and save/merge status before editing; the current milestone is
+feature/final-rubric-alignment. Prior final-evaluation code is preserved.
+
+Next implement classification tree and KNN with package tests, then complete
+the remaining required algorithm/notebook coverage. The new guide specifies
+December 15 repository submission and no oral defense. Do not run held-out
+evaluation until the expanded protocol is committed. Do not overwrite v1 models.
