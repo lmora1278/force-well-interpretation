@@ -1,30 +1,29 @@
 # Session checkpoint
 
-Updated November 26, 2026. Owner: Liam Mora.
-Branch: feature/final-model-artifacts.
+Updated December 8, 2026. Owner: Liam Mora.
+Branch: feature/final-rubric-alignment, based on saved final-evaluation work df26913.
 
-## Completed
+## Current state
 
-- Product/data contracts merged in e57cacb.
-- Added frozen candidate fitting, training-only support bounds and provenance.
-- Added non-overwriting bundles with integrity-checked trusted local loading.
-- Require convergence and a clean source revision for the field-data artifact command.
-- Aligned FORCE adapter/config metric declarations with actual MAE selection.
-- Saved reproduction steps in FINAL_MODEL_ARTIFACTS.md.
-- Synthetic checks passed; full field-data artifact creation is deferred until merge.
-- No final-test scoring, commit, push or remote publication performed here.
+- Earlier custom linear/logistic/tree code, notebooks and tests remain useful.
+- Final-evaluation code was committed/pushed on feature/final-evaluation.
+- Saved local v1 training artifact remains unchanged; no actual final-results
+  directory was found in the December 8 inspection. Do not open held-out scores.
+- Professor's new guide explicitly requires all listed algorithms, not just two
+  or three. Source text and revised evidence/implementation map are now saved.
+- Older plans carry a prominent amendment pointer; their historical details remain.
 
 ## Next
 
-Commit/push and merge this milestone after automated checks pass. Pull merged
-main locally, then create the next branch. With a clean revision, fit the actual
-78 development wells and inspect the saved artifact without scoring the 20
-reserved wells. Implement/test final evaluation separately before opening scores.
-See EVALUATION_PLAN.md for the immutable evaluation decisions.
-
-API/UI adaptation, model card, operations exercise, ownership documentation,
-release and presentation remain. Broader algorithm-scope wording is still open.
+Save/commit/push this alignment milestone. When opening a PR, review its base:
+this branch includes final-evaluation code if that earlier branch is not merged.
+Then implement classification tree and KNN using verified course references,
+followed by the neural network, ensemble and unsupervised requirements.
+Read FINAL_RUBRIC_ALIGNMENT.md for the complete ordering and notebook mapping.
+Do not run the old final-scoring command. Keep existing artifacts and the 20
+reserved wells untouched while revising the expanded pre-test protocol.
 
 ## Verification
 
-Focused artifact/data checks: 23 passed. Full suite: 145 passed in 326.41 seconds, with two existing non-blocking dependency warnings. Ruff and whitespace checks passed. The command help entry point was checked without starting a field-data fit.
+Documentation-only milestone. Checked the supplied guide, registry, notebook
+inventory and local course-reference availability. No model fitting or scoring.

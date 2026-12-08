@@ -1,0 +1,130 @@
+Final Project Guide
+ 
+
+Final Project Rubric — 100 points
+Example repository structure
+project/
+├── README.md
+├── pyproject.toml
+├── uv.lock
+├── src/
+│   └── project_package/
+│       ├── linear_models/
+│       ├── neural_networks/
+│       ├── neighbors/
+│       ├── trees/
+│       ├── ensembles/
+│       ├── decomposition/
+│       └── clustering/
+├── examples/
+│   ├── 01_linear_regression.ipynb
+│   ├── 02_classification.ipynb
+│   └── ...
+├── tests/
+├── data/
+│   └── README.md
+└── .github/
+    └── workflows/
+        └── ci.yml
+Notebook organization may differ. A notebook may compare several algorithms, but every required algorithm must be clearly mapped to at least one notebook.
+
+1. Machine-learning package — 30 points
+The package must implement:
+
+Linear regression
+Logistic regression
+At least one neural network
+K-nearest neighbors
+Classification and regression trees
+Random forests
+At least one additional ensemble method
+PCA
+-means clustering
+DBSCAN
+For each algorithm:
+
+Implementation resides under src/, not inside a notebook.
+Notebook imports the implementation from the package.
+Public API is coherent and documented.
+Mathematical objective and algorithm agree with the code.
+Inputs are validated and useful exceptions are raised.
+Random behavior can be reproduced.
+NumPy-style docstrings and type hints are used.
+Fitted state is stored explicitly.
+Full credit requires genuine student implementation of the important algorithmic behavior—not a thin wrapper around scikit-learn.
+
+2. Applied teaching notebooks — 25 points
+Every required algorithm must appear in at least one polished notebook.
+
+Each notebook should:
+
+Pose a real scientific, industrial, or societal question.
+Identify and source the dataset.
+Explain every important feature and target.
+Perform exploratory analysis and visualization.
+Teach the algorithm’s intuition and mathematics.
+Import the algorithm from src/.
+Explain preprocessing and data splitting.
+Evaluate the model with appropriate metrics.
+Interpret results rather than merely printing them.
+Discuss assumptions, limitations, and failure modes.
+End with conclusions tied to the original question.
+Notebooks should tell a coherent story and use code comments to explain both what is happening and why.
+
+3. Testing and correctness — 15 points
+Tests should include:
+
+Small analytically verifiable examples.
+Unit tests for core computations.
+Tests for invalid inputs and unfitted models.
+Shape and output-contract tests.
+Determinism tests where applicable.
+Comparisons with trusted libraries when appropriate.
+Tests must assess the package—not merely whether notebooks execute.
+
+4. Software engineering and CI — 10 points
+GitHub Actions runs automatically on pushes and pull requests.
+CI installs from a clean environment.
+Unit tests run successfully.
+Linting or formatting checks run.
+Notebook structure or execution is checked.
+Dependencies are declared and locked.
+The repository can be reproduced from a fresh clone.
+No credentials, secrets, or machine-specific paths are committed.
+5. Documentation and repository usability — 10 points
+The root README should explain:
+
+The project’s scientific or practical goals.
+Installation and environment setup.
+How to run tests.
+How to open and execute examples.
+Package organization.
+Notebook-to-algorithm mapping.
+Data sources, licenses, and download instructions.
+Known limitations.
+Subpackages should also have descriptive documentation where useful.
+
+6. Data, evaluation, and professional judgment — 5 points
+Data provenance is documented.
+Train/validation/test boundaries are respected.
+Preprocessing does not leak test information.
+Metrics match the problem.
+Class imbalance and subgroup behavior are considered.
+Results include uncertainty or variability where appropriate.
+Ethical, licensing, privacy, or sampling concerns are discussed.
+Students are not graded primarily on achieving the highest accuracy.
+
+7. Git and collaboration evidence — 5 points
+Work proceeds through meaningful branches and pull requests.
+Commit messages describe coherent changes.
+Pull requests include descriptions and testing evidence.
+Team members review one another’s work. (Single author users review their own work)
+Contributions are reasonably documented.
+The final repository has no unresolved conflicts or abandoned generated files.
+Performance levels
+Level	Description
+Excellent	Correct, polished, reproducible, well-tested, mathematically clear, and professionally documented
+Proficient	Complete and mostly correct, with minor gaps in exposition, testing, or engineering
+Developing	Major components exist but contain weak explanations, shallow tests, or fragile workflows
+Incomplete	Required algorithms or notebooks are absent, package code is not reusable, or the repository cannot be reproduced
+THERE IS NO ORAL DEFENSE - You will receive instructions to send me your Github repo link on the last day of undergraduate finals (December 15th). 

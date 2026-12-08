@@ -1,3 +1,7 @@
+> December 8 update: see FINAL_RUBRIC_ALIGNMENT.md and FINAL_PROJECT_GUIDE.txt.
+> The new explicit algorithm list supersedes the earlier bounded method scope.
+> Do not open reserved-test scores until the expanded evaluation protocol is recorded.
+
 # Final evaluation protocol
 
 Owner: Liam Mora. Prepared November 25, 2026.
