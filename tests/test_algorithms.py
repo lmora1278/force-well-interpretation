@@ -59,9 +59,11 @@ def test_student_registry_exposes_only_explicit_implementations() -> None:
         "batch_linear_regression",
         "batch_logistic_regression",
         "binary_mlp",
+        "bootstrap_forest",
         "gini_tree_classifier",
         "knn_classifier",
         "lecture_linear_regression",
+        "residual_boosting",
         "squared_error_tree",
     )
     estimator = create_student_algorithm("batch_linear_regression", learning_rate=0.05)

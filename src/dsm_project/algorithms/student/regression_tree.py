@@ -30,13 +30,22 @@ class SquaredErrorTreeRegressor(RegressorMixin, BaseEstimator):
     Ties retain the first feature and lowest threshold encountered. Root depth
     is zero. A split must strictly reduce SSE. Predictions cannot extrapolate
     outside the training target range. This is a single tree, not an ensemble.
+    max_features=None retains all-feature deterministic behavior. An integer
+    draws that many features at each splittable node using random_state; only
+    those features are considered, even if none offers an improving split.
     """
 
-    def __init__(self, max_depth=3, min_samples_leaf=50):
+    def __init__(
+        self, max_depth=3, min_samples_leaf=50, max_features=None, random_state=577
+    ):
         self.max_depth = max_depth
         self.min_samples_leaf = min_samples_leaf
+        self.max_features = max_features
+        self.random_state = random_state
 
     def fit(self, X, y):
+        for attr in ("tree_", "n_features_in_", "depth_", "n_leaves_"):
+            self.__dict__.pop(attr, None)
         for name, minimum in (("max_depth", 0), ("min_samples_leaf", 1)):
             value = getattr(self, name)
             if isinstance(value, bool) or not isinstance(value, (int, np.integer)):
@@ -46,6 +55,21 @@ class SquaredErrorTreeRegressor(RegressorMixin, BaseEstimator):
         X, y = check_X_y(X, y, dtype=float, y_numeric=True)
         for name in ("tree_", "n_features_in_", "depth_", "n_leaves_"):
             self.__dict__.pop(name, None)
+
+        if (
+            isinstance(self.random_state, bool)
+            or not isinstance(self.random_state, (int, np.integer))
+            or self.random_state < 0
+        ):
+            raise ValueError("random_state must be a nonnegative integer")
+        count = X.shape[1] if self.max_features is None else self.max_features
+        if (
+            isinstance(count, bool)
+            or not isinstance(count, (int, np.integer))
+            or not 1 <= count <= X.shape[1]
+        ):
+            raise ValueError("max_features must be between 1 and input width")
+        rng = np.random.default_rng(self.random_state)
 
         def grow(indices, depth):
             targets = y[indices]
@@ -59,7 +83,12 @@ class SquaredErrorTreeRegressor(RegressorMixin, BaseEstimator):
                 return node, depth, 1
             best_loss, best = parent_sse, None
             # Centering preserves SSE while reducing cancellation for large offsets.
-            for feature in range(X.shape[1]):
+            features = (
+                np.arange(X.shape[1])
+                if count == X.shape[1]
+                else np.sort(rng.choice(X.shape[1], count, replace=False))
+            )
+            for feature in features:
                 order = np.argsort(X[indices, feature], kind="stable")
                 values, ordered_y = X[indices[order], feature], centered[order]
                 positions = np.arange(
