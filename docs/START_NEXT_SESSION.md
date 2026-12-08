@@ -1,11 +1,12 @@
 # Resume the FORCE project
 
-Open the force-well-interpretation repository in VS Code.
-Read docs/FINAL_RUBRIC_ALIGNMENT.md and docs/SESSION_CHECKPOINT.md first.
-Check branch and save/merge status before editing; the current milestone is
-feature/final-rubric-alignment. Prior final-evaluation code is preserved.
+Open force-well-interpretation in VS Code. Read SESSION_CHECKPOINT.md and
+FINAL_RUBRIC_ALIGNMENT.md. Check branch, working-tree and merge status first.
+Current milestone: feature/classification-tree-knn.
 
-Next implement classification tree and KNN with package tests, then complete
-the remaining required algorithm/notebook coverage. The new guide specifies
-December 15 repository submission and no oral defense. Do not run held-out
-evaluation until the expanded protocol is committed. Do not overwrite v1 models.
+After saving and merging this milestone, implement the small neural network
+and joint classification comparison notebook. The two new classifiers have
+correctness tests, but no field evaluation in this milestone. Continue the
+remaining required ensembles and unsupervised methods in the alignment plan.
+Do not run held-out evaluation until the expanded protocol is committed;
+preserve the existing local v1 models.
