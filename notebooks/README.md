@@ -80,3 +80,9 @@ single-tree, linear and mean baselines on identical capped development rows.
 It covers ensemble mathematics, stage curves, member averaging, residuals and
 per-well failures. Outputs are cleared; the executed review copy is local under
 artifacts/force_ensembles/. See docs/ENSEMBLE_COMPARISON.md for recorded results.
+
+## Measurement clustering
+
+`08-measurement-clusters.ipynb` applies custom k-means and DBSCAN to bounded
+training measurements, with custom PCA visualization, sensitivity, label audits
+and limitations. Notebook 04 now also uses custom CenteredPCA.

@@ -1,26 +1,27 @@
 # Session checkpoint
 
 Updated December 12, 2026. Owner: Liam Mora.
-Branch: feature/unsupervised-methods; based on ensemble-comparison merge be838af.
+Branch: feature/unsupervised-analysis; based on merge 0c65b71.
 
 ## Current state
 
-Custom centered-SVD PCA, seeded Lloyd k-means and density-expansion DBSCAN are
-implemented, registered and covered by analytic/reference/contract tests.
-UNSUPERVISED_METHODS.md records API behavior, limits and verified course sources.
-No FORCE fitting or reserved scoring was performed in this milestone.
-Existing local data and v1 artifacts remain unchanged.
+Notebook04 now uses custom CenteredPCA while retaining its original regression
+population and diagnostic dimensionalities. Notebook08 applies custom k-means
+and DBSCAN to 1,160 complete-predictor rows from 58 training wells. Validation
+and reserved wells are excluded from clustering. Clusters have weak rock-label
+agreement; DBSCAN is sensitive to radius and often returns one group plus noise.
+See PCA_ANALYSIS.md and CLUSTERING_ANALYSIS.md. No final-test scoring performed.
+Local artifacts and source data preserved; source notebook outputs cleared.
 
 ## Verification
 
-Focused algorithm/registry checks: 25 passed. Full suite: 232 passed in 166 seconds, including notebook execution. Ruff checks passed. Two existing Starlette/Windows ZMQ warnings remain.
+Full suite: 237 tests passed in 176 seconds, including clean-kernel PCA and clustering notebook execution. Ruff checks passed. Two existing Starlette/Windows ZMQ warnings remain. The clustering projection was visually inspected.
 
 ## Next
 
-Commit/push this milestone and merge after CI passes. Update notebook 04 to use
-custom PCA; build notebook 08 for bounded development clustering, with sample
-identities, train-only scaling, sensitivity and cautious rock-label comparisons.
-Then audit APIs/docstrings and rubric coverage, freeze the expanded final
-evaluation protocol, create new versioned artifacts and score reserved wells.
-Finish README, clean-clone reproduction and submission checks. Preserve v1.
-Work toward the user's Monday-midnight deadline; avoid optional infrastructure.
+Commit/push, merge after CI passes. All required algorithms now have applied
+notebook coverage, subject to final audit. Audit APIs, docstrings, requirement
+mapping and remaining evidence. Freeze expanded final evaluation protocol before
+creating a new artifact version and scoring reserved wells. Preserve v1.
+Finish README/data access, clean-clone reproduction and submission checks.
+Prioritize the user's Monday-midnight deadline; avoid optional infrastructure.

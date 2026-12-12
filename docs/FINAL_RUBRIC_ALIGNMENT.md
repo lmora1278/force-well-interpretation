@@ -39,9 +39,9 @@ references, not substitutes for the required implementations.
 | Regression tree | Custom implementation; 03-tree-comparison | Retain and audit API, validation and type hints |
 | Random forests | Custom regression forest, tests and 07-regression-ensembles | Bootstrap custom regression trees with per-node random feature subsets; 07-regression-ensembles |
 | Additional ensemble | Custom residual boosting, tests and 07-regression-ensembles | Squared-error gradient boosting with shallow custom residual trees; 07-regression-ensembles |
-| PCA | Custom centered SVD and correctness tests; 04 still uses library PCA | Custom centering, NumPy SVD, fitted components/variance, transform/inverse; retain library differential tests |
-| K-means | Custom Lloyd updates and correctness tests; applied notebook pending | Seeded initialization, assignment/update, empty-cluster and convergence handling; 08-measurement-clusters |
-| DBSCAN | Custom density expansion and correctness tests; applied notebook pending | Explicit neighborhoods, core/border/noise and density expansion; 08-measurement-clusters |
+| PCA | Custom centered SVD, correctness tests and 04-pca-representation | Custom centering, NumPy SVD, fitted components/variance, transform/inverse; retain library differential tests |
+| K-means | Custom Lloyd updates, correctness tests and 08-measurement-clusters | Seeded initialization, assignment/update, empty-cluster and convergence handling; 08-measurement-clusters |
+| DBSCAN | Custom density expansion, correctness tests and 08-measurement-clusters | Explicit neighborhoods, core/border/noise and density expansion; 08-measurement-clusters |
 
 The algorithm scope now includes every listed method. No implementation will
 be counted twice because it has aliases or multiple notebooks. The template
