@@ -71,3 +71,12 @@ KNN and a small neural network on identical capped development samples. It
 explains the methods, ranking/threshold metrics, probability failures and
 well-level variation. Committed outputs are cleared; a verified executed copy
 is local under artifacts/force_classification/. See docs/CLASSIFICATION_COMPARISON.md.
+
+
+## FORCE regression ensembles
+
+07-regression-ensembles.ipynb compares custom forest and residual boosting with
+single-tree, linear and mean baselines on identical capped development rows.
+It covers ensemble mathematics, stage curves, member averaging, residuals and
+per-well failures. Outputs are cleared; the executed review copy is local under
+artifacts/force_ensembles/. See docs/ENSEMBLE_COMPARISON.md for recorded results.
