@@ -4,6 +4,7 @@ import numpy as np
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 
+from dsm_project.algorithms.student.unsupervised import CenteredPCA
 from dsm_project.data.force import FEATURES
 from dsm_project.experiments.force_pca import fit_representation_models
 
@@ -21,6 +22,7 @@ def test_training_only_scaling_and_transform_preserves_fit():
     model = fit_representation_models(training)[2]
     scaler, pca = model.steps[0][1], model.steps[1][1]
     np.testing.assert_allclose(scaler.mean_, training.loc[:, FEATURES].mean())
+    assert isinstance(pca, CenteredPCA)
     old_components = pca.components_.copy()
     old_mean = scaler.mean_.copy()
     model.predict(training.loc[:, FEATURES] + 100)

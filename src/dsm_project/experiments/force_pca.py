@@ -4,12 +4,12 @@ import json
 
 import numpy as np
 import pandas as pd
-from sklearn.decomposition import PCA
 from sklearn.metrics import mean_absolute_error, root_mean_squared_error
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 from dsm_project.algorithms.student.linear_regression import LectureLinearRegressor
+from dsm_project.algorithms.student.unsupervised import CenteredPCA
 from dsm_project.config import load_config
 from dsm_project.data.force import FEATURES
 from dsm_project.experiments.force_linear import run_experiment as run_linear
@@ -26,7 +26,7 @@ def fit_representation_models(training):
     for count in (1, 2, 3):
         models[count] = make_pipeline(
             StandardScaler(),
-            PCA(n_components=count, svd_solver="full"),
+            CenteredPCA(n_components=count),
             LectureLinearRegressor(),
         ).fit(training.loc[:, FEATURES], training.DTC)
     return models
@@ -68,7 +68,7 @@ def run_experiment():
                     "mae": mean_absolute_error(group.DTC, group.prediction),
                 }
             )
-    full = models[3].named_steps["pca"]
+    full = models[3].named_steps["centeredpca"]
     report = {
         k: base["report"][k]
         for k in (

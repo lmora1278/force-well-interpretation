@@ -1,18 +1,17 @@
 # PCA representation study
 
-Updated November 24, 2026.
+Updated December 12, 2026.
 
 ## Purpose and course alignment
 
 Investigate redundancy among GR, RHOB and NPHI and the effect of compressing
-these inputs on sonic reconstruction. PCA remains a supporting library-based
-analysis, not an additional core custom algorithm. The professor's project
-template uses StandardScaler followed by scikit-learn PCA in
-src/dsm_project/experiments/unsupervised.py::run_pca_example. We preserve that
-approach but fit exclusively on training wells. The reviewed course snapshot's
-Lecture 9 landscape notebook introduces PCA; no dedicated implementation
-notebook was found in the available snapshot. This is not a claim about updates
-that may exist outside the reviewed local material.
+these inputs on sonic reconstruction. The experiment now uses custom CenteredPCA
+with explicit training centering, NumPy thin SVD, projection and reconstruction.
+StandardScaler is a preprocessing utility; scikit-learn PCA is a test reference.
+The verified course sources are Lecture 16's PCA notebook and the unsupervised
+textbook chapter at commit 5ab94ea. See UNSUPERVISED_METHODS.md for exact paths.
+This replaces the earlier library-PCA implementation without changing the
+scientific split, dimensionalities or downstream custom linear estimator.
 
 ## Method and boundaries
 
