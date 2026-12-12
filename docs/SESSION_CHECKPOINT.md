@@ -1,30 +1,27 @@
 # Session checkpoint
 
 Updated December 8, 2026. Owner: Liam Mora.
-Branch: feature/classification-comparison; based on neural-network merge d08c8ea.
+Branch: feature/regression-ensembles; based on comparison merge 5f6385b.
 
 ## Current state
 
-- Added a shared-sample development classifier experiment and notebook 06.
-- Compared logistic regression, Gini tree, KNN and neural network with the prior
-  baseline on 5,800 training and 2,000 validation observations, capped at 100/well.
-- KNN led sampled balanced accuracy (.758) but had poor log loss (.714).
-  Neural precision was higher (.646), with lower recall (.536) and no tolerance
-  convergence within 2,000 updates. No settings changed after this comparison.
-- Full interpretation and reproducibility details: CLASSIFICATION_COMPARISON.md.
-- Local outputs, sample identities, predictions and an executed notebook copy
-  are under ignored artifacts/force_classification. Source outputs are cleared.
-- Reserved test wells were not scored. Existing data and v1 artifacts preserved.
+- Added custom regression forest and residual boosting plus registry entries.
+- Extended the existing tree with seeded per-node feature subsets. All-feature
+  defaults retain earlier deterministic behavior; earlier tree tests still pass.
+- See REGRESSION_ENSEMBLES.md for mathematics, API, references and limitations.
+- No new FORCE ensemble fitting or reserved-well scoring in this milestone.
+- Existing local data, source notebooks and v1 artifacts remain preserved.
+- Applied ensemble notebook and unsupervised methods remain outstanding.
 
 ## Verification
 
-Full suite: 192 tests passed, including the clean-kernel comparison notebook. Ruff checks passed. The two existing Starlette/Windows ZMQ warnings remain. Reviewed the rendered comparison chart; no final-test scoring occurred.
+Full suite: 209 tests passed; Ruff checks passed. The two existing Starlette and Windows ZMQ warnings remain. Focused ensemble, registry and earlier single-tree checks: 35 passed. No reserved-well scoring was performed.
 
 ## Next
 
-Commit and push this milestone, then merge after CI passes. Next implement the
-required random forest and additional ensemble using custom regression trees,
-followed by notebook 07. Continue custom PCA, k-means and DBSCAN as mapped in
-FINAL_RUBRIC_ALIGNMENT.md. Required algorithm coverage remains incomplete.
-Revise and commit the expanded evaluation protocol before reserved scoring;
-preserve v1 and use new versioned artifacts for the expanded final candidates.
+Commit/push this milestone and merge after CI passes. Then build notebook 07
+and its shared-sample regression experiment. Use fixed development settings,
+MAE/RMSE, per-well diagnostics and training curves. Continue the custom PCA,
+k-means and DBSCAN requirements afterward. Audit remaining rubric coverage.
+Freeze the expanded evaluation protocol before reserved scoring; create new
+versioned final artifacts and do not weaken source checks to reuse v1.

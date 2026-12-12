@@ -7,6 +7,10 @@ from typing import Any
 
 from dsm_project.algorithms.linear import BatchLinearRegressor
 from dsm_project.algorithms.student.classification_tree import GiniTreeClassifier
+from dsm_project.algorithms.student.ensembles import (
+    BootstrapForestRegressor,
+    ResidualBoostingRegressor,
+)
 from dsm_project.algorithms.student.linear_regression import LectureLinearRegressor
 from dsm_project.algorithms.student.logistic_regression import BatchLogisticClassifier
 from dsm_project.algorithms.student.neighbors import KNNClassifier
@@ -22,6 +26,8 @@ STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
     "batch_linear_regression": BatchLinearRegressor,
     "batch_logistic_regression": BatchLogisticClassifier,
     "binary_mlp": BinaryMLPClassifier,
+    "bootstrap_forest": BootstrapForestRegressor,
+    "residual_boosting": ResidualBoostingRegressor,
     "gini_tree_classifier": GiniTreeClassifier,
     "knn_classifier": KNNClassifier,
     "lecture_linear_regression": LectureLinearRegressor,

@@ -37,8 +37,8 @@ references, not substitutes for the required implementations.
 | K-nearest neighbors | Custom classifier, correctness tests and 06-classification-comparison | Deterministic distance/voting classifier, bounded query batches; 06-classification-comparison |
 | Classification tree | Custom Gini classifier, correctness tests and 06-classification-comparison | Greedy Gini splits, majority/probability leaves and stopping rules; 06-classification-comparison |
 | Regression tree | Custom implementation; 03-tree-comparison | Retain and audit API, validation and type hints |
-| Random forests | Missing | Bootstrap custom regression trees with per-node random feature subsets; 07-regression-ensembles |
-| Additional ensemble | Missing | Squared-error gradient boosting with shallow custom residual trees; 07-regression-ensembles |
+| Random forests | Custom regression forest and tests; REGRESSION_ENSEMBLES.md | Bootstrap custom regression trees with per-node random feature subsets; 07-regression-ensembles |
+| Additional ensemble | Custom residual boosting and tests; REGRESSION_ENSEMBLES.md | Squared-error gradient boosting with shallow custom residual trees; 07-regression-ensembles |
 | PCA | Library analysis in 04-pca-representation | Custom centering, NumPy SVD, fitted components/variance, transform/inverse; retain library differential tests |
 | K-means | Missing | Seeded initialization, assignment/update, empty-cluster and convergence handling; 08-measurement-clusters |
 | DBSCAN | Missing | Explicit neighborhoods, core/border/noise and density expansion; 08-measurement-clusters |
