@@ -1,6 +1,6 @@
 # Final rubric alignment and implementation sequence
 
-Updated December 8, 2026. Owner: Liam Mora.
+Updated December 12, 2026. Owner: Liam Mora.
 Authority: the professor's Final Project Guide supplied December 8, preserved
 verbatim in FINAL_PROJECT_GUIDE.txt. The supplied text says December 15 submission
 of the repository link and no oral defense. Its example folder structure is
@@ -39,9 +39,9 @@ references, not substitutes for the required implementations.
 | Regression tree | Custom implementation; 03-tree-comparison | Retain and audit API, validation and type hints |
 | Random forests | Custom regression forest, tests and 07-regression-ensembles | Bootstrap custom regression trees with per-node random feature subsets; 07-regression-ensembles |
 | Additional ensemble | Custom residual boosting, tests and 07-regression-ensembles | Squared-error gradient boosting with shallow custom residual trees; 07-regression-ensembles |
-| PCA | Library analysis in 04-pca-representation | Custom centering, NumPy SVD, fitted components/variance, transform/inverse; retain library differential tests |
-| K-means | Missing | Seeded initialization, assignment/update, empty-cluster and convergence handling; 08-measurement-clusters |
-| DBSCAN | Missing | Explicit neighborhoods, core/border/noise and density expansion; 08-measurement-clusters |
+| PCA | Custom centered SVD and correctness tests; 04 still uses library PCA | Custom centering, NumPy SVD, fitted components/variance, transform/inverse; retain library differential tests |
+| K-means | Custom Lloyd updates and correctness tests; applied notebook pending | Seeded initialization, assignment/update, empty-cluster and convergence handling; 08-measurement-clusters |
+| DBSCAN | Custom density expansion and correctness tests; applied notebook pending | Explicit neighborhoods, core/border/noise and density expansion; 08-measurement-clusters |
 
 The algorithm scope now includes every listed method. No implementation will
 be counted twice because it has aliases or multiple notebooks. The template
@@ -78,7 +78,9 @@ rules. Lecture numbering differs between the older local course folder and
 the reviewed checkout; cite actual verified filenames, not guessed numbers.
 Find relevant PCA/clustering material before implementation; the prior review
 did not locate a dedicated PCA implementation. Do not invent course references.
-This alignment pass did not fetch current upstream course updates.
+The December 12 update reviewed upstream commit 5ab94ea, including Lecture 16
+PCA and the unsupervised chapter covering k-means. No DBSCAN-specific course
+implementation was located. See UNSUPERVISED_METHODS.md for exact references.
 
 ## Evaluation amendment: holdout remains closed
 

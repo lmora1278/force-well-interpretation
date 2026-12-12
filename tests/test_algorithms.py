@@ -60,9 +60,12 @@ def test_student_registry_exposes_only_explicit_implementations() -> None:
         "batch_logistic_regression",
         "binary_mlp",
         "bootstrap_forest",
+        "centered_pca",
+        "density_dbscan",
         "gini_tree_classifier",
         "knn_classifier",
         "lecture_linear_regression",
+        "lloyd_kmeans",
         "residual_boosting",
         "squared_error_tree",
     )

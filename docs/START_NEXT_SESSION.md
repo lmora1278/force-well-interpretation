@@ -1,9 +1,8 @@
 # Resume the FORCE project
 
-Read SESSION_CHECKPOINT.md, ENSEMBLE_COMPARISON.md and FINAL_RUBRIC_ALIGNMENT.md.
-Check branch and merge status. Current milestone: feature/ensemble-comparison.
-
-After merging, finish custom PCA, k-means and DBSCAN with tests and notebooks.
-Then revise/freeze final evaluation, create new artifacts, run reserved scoring
-and complete the submission audit. Keep existing v1 artifacts. Confirm the
-user's current deadline; the professor's supplied guide is saved locally.
+Read SESSION_CHECKPOINT.md, UNSUPERVISED_METHODS.md and FINAL_RUBRIC_ALIGNMENT.md.
+Current milestone: feature/unsupervised-methods. Verify merge status before
+switching branches. After merging, update notebook 04 to custom PCA and create
+notebook 08 for bounded development clustering. No reserved scoring yet.
+Then complete API/rubric audit, expanded evaluation freeze, new artifacts,
+reserved evaluation, README and clean-clone submission verification.

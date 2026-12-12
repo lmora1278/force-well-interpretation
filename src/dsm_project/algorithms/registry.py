@@ -16,6 +16,11 @@ from dsm_project.algorithms.student.logistic_regression import BatchLogisticClas
 from dsm_project.algorithms.student.neighbors import KNNClassifier
 from dsm_project.algorithms.student.neural_network import BinaryMLPClassifier
 from dsm_project.algorithms.student.regression_tree import SquaredErrorTreeRegressor
+from dsm_project.algorithms.student.unsupervised import (
+    CenteredPCA,
+    DensityDBSCAN,
+    LloydKMeans,
+)
 
 EstimatorFactory = Callable[..., Any]
 
@@ -28,6 +33,9 @@ STUDENT_ALGORITHMS: dict[str, EstimatorFactory] = {
     "binary_mlp": BinaryMLPClassifier,
     "bootstrap_forest": BootstrapForestRegressor,
     "residual_boosting": ResidualBoostingRegressor,
+    "centered_pca": CenteredPCA,
+    "lloyd_kmeans": LloydKMeans,
+    "density_dbscan": DensityDBSCAN,
     "gini_tree_classifier": GiniTreeClassifier,
     "knn_classifier": KNNClassifier,
     "lecture_linear_regression": LectureLinearRegressor,
