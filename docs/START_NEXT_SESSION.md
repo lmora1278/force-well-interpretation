@@ -1,10 +1,9 @@
 # Resume the FORCE project
 
-Read SESSION_CHECKPOINT.md, REGRESSION_ENSEMBLES.md and FINAL_RUBRIC_ALIGNMENT.md.
-Check branch, saved changes and merge status first. Current milestone:
-feature/regression-ensembles.
+Read SESSION_CHECKPOINT.md, ENSEMBLE_COMPARISON.md and FINAL_RUBRIC_ALIGNMENT.md.
+Check branch and merge status. Current milestone: feature/ensemble-comparison.
 
-After merging, build the regression-ensemble experiment and notebook 07 using
-shared bounded development samples. Compare custom forest and boosting with
-existing regression baselines. Review the professor's applied ensemble notebooks
-before writing the case study. Keep reserved wells closed and preserve v1.
+After merging, finish custom PCA, k-means and DBSCAN with tests and notebooks.
+Then revise/freeze final evaluation, create new artifacts, run reserved scoring
+and complete the submission audit. Keep existing v1 artifacts. Confirm the
+user's current deadline; the professor's supplied guide is saved locally.
