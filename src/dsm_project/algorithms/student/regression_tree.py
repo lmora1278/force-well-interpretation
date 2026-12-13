@@ -4,9 +4,13 @@ Uses the course's sorted-prefix SSE calculation and mean leaves. Depth and
 minimum leaf size provide structural regularization; no post-pruning is used.
 """
 
+from __future__ import annotations
+
 from dataclasses import dataclass
+from typing import Self
 
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.utils.validation import check_array, check_is_fitted, check_X_y
 
@@ -20,8 +24,8 @@ class RegressionNode:
     sse: float
     feature: int | None = None
     threshold: float | None = None
-    left: "RegressionNode | None" = None
-    right: "RegressionNode | None" = None
+    left: RegressionNode | None = None
+    right: RegressionNode | None = None
 
 
 class SquaredErrorTreeRegressor(RegressorMixin, BaseEstimator):
@@ -33,17 +37,62 @@ class SquaredErrorTreeRegressor(RegressorMixin, BaseEstimator):
     max_features=None retains all-feature deterministic behavior. An integer
     draws that many features at each splittable node using random_state; only
     those features are considered, even if none offers an improving split.
+
+    Parameters
+    ----------
+    max_depth : int, default=3
+        Maximum depth, with root depth zero.
+    min_samples_leaf : int, default=50
+        Minimum observations on both sides of a split.
+    max_features : int or None, default=None
+        Candidate features per node; None considers all features.
+    random_state : int, default=577
+        Nonnegative seed used when features are subsampled.
+
+    Attributes
+    ----------
+    tree_ : RegressionNode
+        Fitted root with inspectable children and region statistics.
+    n_features_in_ : int
+        Fitted feature count.
+    depth_ : int
+        Maximum realized depth.
+    n_leaves_ : int
+        Number of fitted terminal regions.
     """
 
     def __init__(
-        self, max_depth=3, min_samples_leaf=50, max_features=None, random_state=577
-    ):
+        self,
+        max_depth: int = 3,
+        min_samples_leaf: int = 50,
+        max_features: int | None = None,
+        random_state: int = 577,
+    ) -> None:
         self.max_depth = max_depth
         self.min_samples_leaf = min_samples_leaf
         self.max_features = max_features
         self.random_state = random_state
 
-    def fit(self, X, y):
+    def fit(self, X: ArrayLike, y: ArrayLike) -> Self:
+        """Fit finite complete observations using greedy squared-error splits.
+
+        Parameters
+        ----------
+        X : array-like of shape (n_samples, n_features)
+            Complete finite numeric features.
+        y : array-like of shape (n_samples,)
+            Finite numeric response values.
+
+        Returns
+        -------
+        self
+            Fitted estimator; learned state uses trailing-underscore attributes.
+
+        Raises
+        ------
+        ValueError
+            If inputs or controls are invalid.
+        """
         for attr in ("tree_", "n_features_in_", "depth_", "n_leaves_"):
             self.__dict__.pop(attr, None)
         for name, minimum in (("max_depth", 0), ("min_samples_leaf", 1)):
@@ -71,7 +120,9 @@ class SquaredErrorTreeRegressor(RegressorMixin, BaseEstimator):
             raise ValueError("max_features must be between 1 and input width")
         rng = np.random.default_rng(self.random_state)
 
-        def grow(indices, depth):
+        def grow(
+            indices: NDArray[np.int64], depth: int
+        ) -> tuple[RegressionNode, int, int]:
             targets = y[indices]
             mean = float(targets.mean())
             centered = targets - mean
@@ -131,14 +182,33 @@ class SquaredErrorTreeRegressor(RegressorMixin, BaseEstimator):
         self.n_features_in_ = X.shape[1]
         return self
 
-    def predict(self, X):
+    def predict(self, X: ArrayLike) -> NDArray:
+        """Predict using fitted region means.
+
+        Parameters
+        ----------
+        X : array-like of shape (n_samples, n_features)
+            Complete finite numeric features.
+
+        Returns
+        -------
+        ndarray of shape (n_samples,)
+            Predicted response values.
+
+        Raises
+        ------
+        ValueError
+            If inputs or controls are invalid.
+        NotFittedError
+            If fitting has not completed successfully.
+        """
         check_is_fitted(self, ["tree_", "n_features_in_"])
         X = check_array(X, dtype=float)
         if X.shape[1] != self.n_features_in_:
             raise ValueError("Feature count differs from fitted data")
         predictions = np.empty(len(X))
 
-        def visit(node, indices):
+        def visit(node: RegressionNode, indices: NDArray[np.int64]) -> None:
             if node.feature is None:
                 predictions[indices] = node.prediction
                 return

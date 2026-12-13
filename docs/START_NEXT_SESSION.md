@@ -1,7 +1,8 @@
 # Resume the FORCE project
 
-Read SESSION_CHECKPOINT.md, FINAL_RUBRIC_ALIGNMENT.md and CLUSTERING_ANALYSIS.md.
-Current milestone: feature/unsupervised-analysis. Verify merge status first.
-Next: API/documentation and rubric audit, revised final evaluation freeze,
-new artifacts, reserved evaluation, README and fresh-clone verification.
-Do not run the old final-evaluation command before revising the protocol.
+Read SESSION_CHECKPOINT.md and REQUIREMENTS_AUDIT.md.
+Current branch: feature/final-submission-audit. Verify merge status first.
+Next milestone: expanded final evaluation protocol and aligned runner tests.
+Reserved score access remains closed until that record is committed.
+Preserve v1; final models need a new immutable artifact version.
+Finish final results/model card, final documentation and fresh-clone checks.

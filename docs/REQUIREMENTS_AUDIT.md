@@ -1,64 +1,90 @@
-> December 8 update: see FINAL_RUBRIC_ALIGNMENT.md and FINAL_PROJECT_GUIDE.txt.
-> The new explicit algorithm list supersedes the earlier bounded method scope.
-> Do not open reserved-test scores until the expanded evaluation protocol is recorded.
+# Final submission requirements audit
 
-# Requirements audit before final evaluation
+Reviewed December 12, 2026. Owner: Liam Mora.
+Authority: FINAL_PROJECT_GUIDE.txt (100-point final rubric). This replaces the
+November template-led checklist; historical experiment results remain unchanged.
+No score or grade is guaranteed by this audit.
 
-Reviewed November 25, 2026; contract status updated November 26, 2026. Owner: Liam Mora.
-Sources: ASSIGNMENT.md, PROJECT_CHECKLIST.md, NOTEBOOK_CASE_STUDY_STANDARD.md,
-PROJECT_OVERVIEW.md and PROJECT_PLAN.md. This is an audit of the local supplied
-requirements, not a claim that newer online course instructions were checked.
-The recorded syllabus weights/minimum are summarized in PROJECT_OVERVIEW.md;
-the original syllabus was not re-extracted in this review.
+## Evidence by rubric category
 
-| Requirement | Evidence/status | Remaining action |
-| --- | --- | --- |
-| Coherent question and scope | Project overview and five applied notebooks | Consolidate final README and presentation |
-| Data access, provenance and whole-well boundaries | FORCE adapter, manifest, data report and synthetic tests | Dataset card and acquisition instructions completed; verify in final clean-clone review |
-| Regression, classification, representation | Custom linear/tree, logistic, supporting library PCA | Preserve task limits and custom/library distinctions |
-| Correct custom implementations | Analytic, gradient, trusted-reference and failure tests | Include final integrated checks |
-| Clean-kernel case studies | Notebooks 01–05 and execution tests | Final evaluation/product narrative; review unused template notebook |
-| Baselines, losing candidates and failures | Mean/median/prior comparisons and method/robustness reports | Preserve all in final evidence |
-| Uncertainty and dependence | Whole-well repeats and per-well diagnostics | Final paired well summaries; no independent-row claims |
-| Selection before test access | EVALUATION_PLAN.md merged in ca555b6; 20 wells unscored | Implement and verify frozen runner |
-| Product and dataset contracts | FORCE-specific contracts completed November 26 | Implement and test the documented system requirements |
-| Model card and versioned artifact | Template bundle infrastructure only; MODEL_CARD.md still prompts | FORCE artifact with evaluated identity, metadata and round-trip tests |
-| Tested prediction API and UI | Generic template service/client exists | Named FORCE inputs, units, support rejection, model identity, tests |
-| Logs, monitoring, rollback, incident | Template facilities; OPERATIONS.md still prompts | Exercise a real bounded failure and save diagnosis/recovery evidence |
-| Solo ownership | TEAM_OWNERSHIP.md still prompts | Record lmora1278 responsibilities and actual integration decisions |
-| Repository process | Feature branches, commits, PRs and checks reported through workflow | Final CI, clean-clone verification, issues/review evidence as applicable |
-| Tagged reproducible release | Not yet established | Source/config/data/model identities, release instructions and tag |
-| Presentation | Not inspected or completed here | Prepare explanation of mathematics, results, failures and decisions |
+| Category | Points | Evidence inspected | Remaining work |
+| --- | ---: | --- | --- |
+| ML package | 30 | All eleven listed algorithm entries have custom core behavior under algorithms/student; public estimator methods have type annotations and NumPy-style parameter/return documentation | 252-test full suite passed after audit changes |
+| Applied notebooks | 25 | 01–08 map all methods in root README; include scientific questions, feature definitions, mathematical explanations, development evaluation and limitations | Final results narrative after frozen evaluation; final presentation/readability review |
+| Testing | 15 | Analytic/reference/gradient tests, invalid input, shape, failed-refit, seeded behavior and notebook checks | 252 passed; final-revision rerun still required after evaluation changes |
+| Engineering/CI | 10 | Locked environment, pinned Python, package build; quality workflow now covers every branch push and PR; synthetic/structure checks work without archive | Fresh-clone verification at final committed revision, CI results |
+| Documentation | 10 | README now gives installation, data acquisition, method mapping, API organization and limitations; dataset card and ownership updated | Final evaluated artifact identity/model-card findings; remove obsolete submission claims |
+| Evaluation/judgment | 5 | Whole-well boundaries, training-only preprocessing, class imbalance, well/rock diagnostics, fixed sensitivity studies | Revised final evaluation protocol, new artifacts and untouched reserved scoring |
+| Git/self-review | 5 | Meaningful feature commits/PRs and reported checks; solo ownership record | Final self-review, no conflicts, clean status and submission link |
 
-## Algorithm scope: numerical minimum versus broader wording
+## Findings addressed in this milestone
 
-The recorded syllabus minimum is two implementations; three custom core methods
-exist. The template also says every applicable course algorithm. This wording
-is not automatically satisfied by meeting the numerical minimum.
+1. Root README and data README still described template/setup work. Replaced
+   them with the actual FORCE methods, notebooks, setup and scientific boundaries.
+2. Package metadata retained generic team identity. Updated author and description.
+3. Linear/logistic/regression-tree public methods lacked complete type hints and
+   NumPy-style docstrings. Completed them without changing optimization or splits.
+4. Linear/logistic controls could raise incidental TypeError for strings/None or
+   accept boolean numeric controls. They now raise explicit ValueError; regression
+   tests verify failed fits clear state and invalid prediction thresholds fail.
+5. Quality CI was restricted to main pushes. It now also checks feature pushes;
+   PR checks and container path filters are retained.
+6. Notebook introduction and ownership record were still generic template prompts.
+   Replaced them with current reading order, scope and concrete solo decisions.
 
-| Family | Project disposition | Reason and remaining qualification |
-| --- | --- | --- |
-| Linear regression | Implemented | Transparent sonic relationship and baseline comparison |
-| Logistic regression | Implemented | Binary sandstone-label screening |
-| Trees | Regression tree implemented | Controlled nonlinear sonic comparison; classification-tree extension omitted |
-| Dimensionality reduction | Supporting library PCA implemented | Measurement redundancy and downstream comparison; not a custom fourth method |
-| Nearest neighbors | Deferred, not incompatible | Could predict these targets; omitted for bounded scope |
-| SVM/kernel methods | Deferred, not incompatible | Could fit these targets; not needed for the current comparison |
-| Ensembles | Deferred, not incompatible | Could improve prediction; beyond the controlled shallow-tree study |
-| Neural networks | Deferred, not incompatible | Numerically applicable; additional complexity without a new approved question |
-| Clustering | No separate clustering question | PCA addresses the chosen representation question; clustering is possible but would require its own scientific justification |
+The estimator API audit inspected each public method in algorithms/student for
+argument/return hints and parameter/return sections; no remaining gaps were found
+in that check. This checks documentation coverage, not mathematical correctness.
+Numerical/reference tests remain the substantive correctness evidence.
 
-Resolve with the professor whether the coherent three-method scope plus PCA is
-acceptable under the broader template wording before claiming full compliance.
-Do not relabel useful but deferred algorithms as mathematically incompatible.
-Continue the bounded implementation while this compliance item remains open.
+A tracked-text scan found no common absolute user paths (Windows Users, macOS
+Users or Linux home). This limited scan is not a credential-security guarantee.
+Do not commit environments, raw archives or generated model bundles. No existing
+local data, historical model bundles or course source files were deleted.
 
-## Prioritized finish sequence
+## Final evaluation remains blocked by protocol work
 
-1. Evaluation record merged; product/dataset contracts written, pending their commit/merge.
-2. Build and test final fitting/artifacts/input support without test-label access.
-3. Evaluate reserved wells under the committed protocol and complete the model card.
-4. Adapt the minimal API/UI; exercise monitoring and rollback.
-5. Audit every checklist item, reproducibility and presentation; publish a final release.
+The old EVALUATION_PLAN.md and final runners cover seven candidates and an earlier
+three-method scientific scope. They cannot be treated as the expanded freeze.
+The old v1 bundle is preserved historical evidence, not the final submission model.
+No final-results directory was observed in the local artifacts inventory during
+this audit. No reserved scoring was performed in this milestone.
 
-No checklist item is marked complete merely because template scaffolding exists.
+Next record, before score access:
+
+- Fixed final regression/classification candidates and their exact parameters.
+- Primary demonstration choice based only on development evidence; preserve all
+  comparison results and failure cases. Do not choose a winner on final scores.
+- Identical per-task training samples and an explicit scoring population/budget
+  for expensive KNN inference; no silent sampled/full-population comparisons.
+- Iterative convergence policy, particularly the finite-budget neural network.
+- Fixed metrics, well/rock summaries, support diagnostics and artifact version.
+- Custom PCA in any final PCA pipeline; clustering may remain development-only.
+
+Then amend the fitter/evaluator, test boundaries synthetically, save a new immutable
+bundle, score the reserved wells and write the final results notebook/model card.
+Do not weaken source-integrity checks to load obsolete artifacts.
+
+## Submission finish sequence
+
+1. Merge this audit after checks pass.
+2. Commit expanded evaluation freeze and aligned runner tests before reserved scoring.
+3. Produce final artifacts, metrics, well-level variability and scientific conclusions.
+4. Review all deliverables for current status, coherent claims and reproducibility.
+5. Verify a fresh clone at the final revision, with locked installation and tests;
+   separately verify the full-data notebooks using the documented archive.
+6. Confirm final CI and clean main, then submit the repository link by the user's
+   Monday-midnight target. The supplied guide states December15 and no oral defense.
+
+The explicit final rubric does not list API/UI deployment, monitoring exercises
+or an oral presentation. Inherited examples, notebook00 and template guides are
+clearly identified references, not unfinished FORCE scientific deliverables.
+Do not count their smoke outputs as FORCE evaluation. Any cleanup must preserve
+licenses, useful reference provenance and the user's local data/artifacts.
+
+## Local verification record
+
+252 tests passed in 192 seconds, including full-data notebook execution. Ruff,
+source/wheel build and system smoke test passed. Two existing test warnings and
+the existing uv/backend version-range build warning remain. This was the current
+local environment, not a fresh-clone verification or proof of remote CI success.
