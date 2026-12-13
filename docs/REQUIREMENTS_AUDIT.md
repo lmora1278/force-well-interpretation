@@ -1,3 +1,9 @@
+> Submission verification update, December 12: final evaluation, notebook 09,
+> model card, aggregate evidence and fresh-copy verification are complete.
+> Fresh-copy test result: 251 passed, 8 skipped, 2 warnings in 100.63 seconds. See [verification record](SUBMISSION_VERIFICATION.md).
+> Earlier action lists below are historical; remaining work is the documentation
+> merge, final clean-main check and repository-link submission.
+
 > Final-results update, December 12: expanded-v2 was frozen and merged at
 > f7f0b22; v2 models were built and reserved scoring completed once. Notebook09,
 > MODEL_CARD.md and reports/final_v2 now record the results. The pre-score action

@@ -15,8 +15,8 @@ FORCE 2020 data, not evidence of oil, reserves or safe drilling decisions.
 **Status:** all required algorithm families have custom implementations and
 applied notebooks. The frozen final evaluation is complete. Start with
 [09 final evaluation](notebooks/09-final-evaluation.ipynb) for results; it runs
-from committed aggregate evidence without the raw archive. Final fresh-clone
-verification and submission review remain pending.
+from committed aggregate evidence without the raw archive. Fresh-copy installation,
+build and test verification passed; see [verification record](docs/SUBMISSION_VERIFICATION.md).
 
 ## Final held-out findings
 
@@ -35,7 +35,7 @@ each classifier. Training used 7,800 sampled rows per task from 78 other wells.
 The tree beats median in 20/20 wells and linear in 16/20, but its per-well MAE
 ranges 5.30–17.61 and some rare rock slices perform much worse. Boosting has the
 lowest observed pooled error; the test results do not change primary selection.
-KNN reaches balanced accuracy 0.715 but recall is only0.460 and log loss 0.633 is
+KNN reaches balanced accuracy 0.715 but recall is only 0.460 and log loss 0.633 is
 worse than the prior baseline 0.481. The neural network's fixed-budget
 nonconvergence remains a limitation. No post-test tuning was performed.
 
@@ -57,7 +57,8 @@ uv run --locked ruff check src tests scripts
 uv run --locked pytest -q
 ```
 
-The pinned interpreter is Python 3.12.10. Setup registers the **DSM Project**
+The project selects Python 3.12. The original environment used 3.12.10;
+fresh-copy verification passed on 3.12.14. Setup registers the **DSM Project**
 kernel and verifies the inherited Wine smoke example; Wine is not the project's
 scientific dataset. In VS Code, open a numbered FORCE notebook below, select
 DSM Project and run all cells. Each notebook can run independently from a clean
