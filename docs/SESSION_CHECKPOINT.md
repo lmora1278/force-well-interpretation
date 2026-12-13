@@ -1,27 +1,27 @@
 # Session checkpoint
 
 Updated December 12, 2026. Owner: Liam Mora.
-Branch: feature/expanded-evaluation.
+Branch: feature/final-results. Frozen training/evaluation revision: f7f0b22.
 
 ## Current state
 
-Expanded-v2 protocol and schema 2 fitter/evaluator prepared. Seven regressors and
-five classifiers use identical per-task training samples capped at 100 rows per
-development well. The fixed primary remains the shallow tree. Regression scoring
-uses all eligible reserved rows; every classifier uses the same cap100/well sample.
-Neural nonconvergence is explicitly permitted only as a finite-budget comparison;
-linear/logistic convergence remains required. Custom PCA replaces library PCA in
-the final pipeline. Historical v1 bundles and evidence remain untouched.
+The reserved evaluation completed once. V2 bundle and original outputs remain
+unchanged. Verified report/metrics aggregate copies are committed-ready under
+reports/final_v2 with checksums. Notebook 09 reads only those aggregates; it does
+not fit or rescore. The model card is complete and README leads with final results.
+Tree MAE 8.136, median 25.425, forest 7.670, boosting 7.427 on 172,672 regression rows.
+Classification is a fixed 2,000-row sample: KNN BA 0.715 but poor log loss and many
+missed positives. No model reselection or post-test tuning. All failures retained.
 
 ## Verification
 
-Synthetic final-fitting/evaluation tests: 20 passed. Full suite: 256 passed in 232 seconds; Ruff passed. Two existing Starlette/Windows ZMQ warnings remain. Development-only fitting preflight used 7,800 rows per task: linear converged in 500 updates, PCA-linear in 204, logistic in 3,418. Neural network reached its fixed 2,000-update budget without convergence, as explicitly permitted and recorded by this protocol.
-No reserved scores or final v2 bundle were produced during preparation.
+Three final-report checks passed: aggregate integrity/accounting, notebook structure and execution. Ruff passed. Figures visually reviewed. Prior full implementation suite: 256 passed; full final-revision verification remains for the fresh-clone milestone.
 
 ## Next
 
-Commit/push and merge after CI passes. Pull clean main, then build a NEW v2 bundle
-using force_final. Inspect its manifest and convergence before running the frozen
-force_evaluate command to a NEW results directory. Do not overwrite v1 or reuse
-obsolete source hashes. After scoring: final results notebook/model card, README,
-fresh-clone verification and submission. Do not tune/reselect on test results.
+Commit/push this reporting milestone and merge after CI passes. Then verify a
+fresh clone at committed revision (locked installation, tests and notebook 09),
+review final README/rubric claims and submission cleanliness. Do not rerun final
+scoring just to regenerate the report; notebook 09 requires only committed files.
+Original artifacts/force_final/v2 and artifacts/force_evaluation/v2 remain ignored
+local evidence; retain them. Finish submission link by the user's deadline.

@@ -1,3 +1,9 @@
+> Final-results update, December 12: expanded-v2 was frozen and merged at
+> f7f0b22; v2 models were built and reserved scoring completed once. Notebook09,
+> MODEL_CARD.md and reports/final_v2 now record the results. The pre-score action
+> list below is historical where superseded. Remaining submission work is final
+> readability/claim review, fresh-clone verification, CI and clean-main submission.
+
 # Final submission requirements audit
 
 Reviewed December 12, 2026. Owner: Liam Mora.
@@ -75,7 +81,7 @@ Do not weaken source-integrity checks to load obsolete artifacts.
 5. Verify a fresh clone at the final revision, with locked installation and tests;
    separately verify the full-data notebooks using the documented archive.
 6. Confirm final CI and clean main, then submit the repository link by the user's
-   Monday-midnight target. The supplied guide states December15 and no oral defense.
+   Monday-midnight target. The supplied guide states December 15 and no oral defense.
 
 The explicit final rubric does not list API/UI deployment, monitoring exercises
 or an oral presentation. Inherited examples, notebook00 and template guides are

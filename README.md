@@ -13,9 +13,35 @@ measurement redundancy and clustering. These are educational analyses of public
 FORCE 2020 data, not evidence of oil, reserves or safe drilling decisions.
 
 **Status:** all required algorithm families have custom implementations and
-applied notebooks. Development analyses are complete; the expanded final
-evaluation and final reproducibility review remain pending. Reported results
-below are development evidence, not reserved-test results.
+applied notebooks. The frozen final evaluation is complete. Start with
+[09 final evaluation](notebooks/09-final-evaluation.ipynb) for results; it runs
+from committed aggregate evidence without the raw archive. Final fresh-clone
+verification and submission review remain pending.
+
+## Final held-out findings
+
+The 20 reserved wells were scored under the committed protocol. Regression uses
+all 172,672 eligible rows; classification uses the same fixed 2,000-row sample for
+each classifier. Training used 7,800 sampled rows per task from 78 other wells.
+
+| Regression candidate | Test MAE (µs/ft) |
+| --- | ---: |
+| Median baseline | 25.42 |
+| Linear | 8.78 |
+| Tree, frozen primary | 8.14 |
+| Forest | 7.67 |
+| Boosting | 7.43 |
+
+The tree beats median in 20/20 wells and linear in 16/20, but its per-well MAE
+ranges 5.30–17.61 and some rare rock slices perform much worse. Boosting has the
+lowest observed pooled error; the test results do not change primary selection.
+KNN reaches balanced accuracy 0.715 but recall is only0.460 and log loss 0.633 is
+worse than the prior baseline 0.481. The neural network's fixed-budget
+nonconvergence remains a limitation. No post-test tuning was performed.
+
+See the [model card](docs/MODEL_CARD.md), [final report](notebooks/09-final-evaluation.ipynb)
+and [checksummed aggregates](reports/final_v2/README.md) for complete comparisons,
+coverage, well/rock failures, probability diagnostics and reproducible figures.
 
 ## Install and verify
 
@@ -76,7 +102,7 @@ development split uses 58 training and 20 validation wells. Preprocessing fits
 training data only. Complete-case filtering never imputes targets. Samples vary
 by experiment: later supervised comparisons use 100 observations per well;
 clustering uses 20 per training well. Do not compare different-population scores
-as if they were a common leaderboard. Notebook05 explores whole-well variability.
+as if they were a common leaderboard. Notebook 05 explores whole-well variability.
 
 ## Required algorithm and notebook map
 
@@ -131,10 +157,12 @@ These findings include limitations and losing candidates, not just best scores.
 
 See [algorithm API](src/dsm_project/algorithms/student/README.md).
 Example: `uv run --locked python -m dsm_project.experiments.force_ensembles`.
-Do not run the old `force_evaluate` command before the expanded protocol and
-new artifact version are finalized. Historical v1 bundles must not be overwritten.
+The final run is complete. Do not overwrite historical v1/v2 bundles or original
+evaluation outputs. Reproducing fitting/scoring requires frozen revision f7f0b22
+in a separate checkout and new output paths; identify any rerun as test reuse.
+Notebook 09 reproduces the final narrative without training or rescoring.
 
-The inherited `examples/`, notebook00 and template guides are reference material,
+The inherited `examples/`, notebook 00 and template guides are reference material,
 not FORCE results. The generic service/CLI smoke examples do not serve evaluated
 FORCE predictions. [Final Project Guide](docs/FINAL_PROJECT_GUIDE.txt) is the
 grading reference; [requirements audit](docs/REQUIREMENTS_AUDIT.md) tracks remaining work.

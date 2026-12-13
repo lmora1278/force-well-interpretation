@@ -1,0 +1,8 @@
+{
+  "scope": "aggregate copies of the completed frozen evaluation; no row predictions or model payloads",
+  "original_completion_sha256": "31783190c353c6eed73180063636e0d8e8c3922c23e4a17168e7d7e149e814e4",
+  "files_sha256": {
+    "metrics.csv": "3ea3e50c32f55e68f725879f2cb9e78c3ea3156a52c25727a487af450b6e9c32",
+    "report.json": "64fc2f702b122a5a0e1ca116eb12af44b124c125395d51e2f6d907fb2aad75dd"
+  }
+}

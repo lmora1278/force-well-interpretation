@@ -1,0 +1,3 @@
+# Preserve exact bytes of checksum-verified final evaluation evidence.
+reports/final_v2/report.json -text
+reports/final_v2/metrics.csv -text

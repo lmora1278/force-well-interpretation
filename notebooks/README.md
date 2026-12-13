@@ -1,6 +1,6 @@
 # FORCE applied notebooks
 
-Read numbered notebooks 01–08 as the project narrative. The root README maps
+Read numbered notebooks 01–09 as the project narrative. The root README maps
 every required algorithm to an implementation and notebook. Use DSM Project,
 acquire the audited archive, then restart and run all cells. Individual notebooks
 run independently. Most committed outputs are cleared; aggregate results are
@@ -52,3 +52,10 @@ artifacts/force_ensembles/. See docs/ENSEMBLE_COMPARISON.md for recorded results
 `08-measurement-clusters.ipynb` applies custom k-means and DBSCAN to bounded
 training measurements, with custom PCA visualization, sensitivity, label audits
 and limitations. Notebook 04 now also uses custom CenteredPCA.
+
+## Final held-out evaluation
+
+09-final-evaluation.ipynb reads committed checksummed aggregate evidence, so it
+runs without the raw FORCE archive and never fits or rescores models. It reports
+all frozen candidates, coverage, well/rock failures and the final scientific
+conclusions. Executed copy and figures: artifacts/final_reporting/.

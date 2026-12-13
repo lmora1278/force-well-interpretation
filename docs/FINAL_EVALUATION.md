@@ -1,3 +1,23 @@
+# Completed v2 evaluation — December 12, 2026
+
+The frozen evaluation completed at revision f7f0b22. All original output hashes
+passed verification. No retraining, tuning or selection followed score access.
+See MODEL_CARD.md for model/data identities and all main results, notebook 09
+for the reproducible final narrative and reports/final_v2 for byte-identical
+aggregate copies of the original report and metrics. Original row predictions
+remain local under artifacts/force_evaluation/v2 and are not overwritten.
+
+Regression evaluated 172,672 eligible rows in 20 reserved wells. The fixed primary
+tree MAE was 8.136 µs/ft versus 25.425 for median; boosting 7.427 and forest 7.670
+were fixed secondary comparisons. Classification used 2,000 rows, 100 per well,
+for all five candidates. KNN balanced accuracy 0.715 does not eliminate missed
+positives or poor log loss. Full limitations and subgroup failures remain visible.
+
+The following material is historical pre-score implementation evidence, not the
+current final result. Its narrower v1 settings do not override EVALUATION_PLAN.md.
+
+---
+
 > December 12 amendment: the following v1 record is historical. Current code
 > implements schema 2 / expanded-v2 as specified in EVALUATION_PLAN.md: seven
 > regressors, five classifiers, 100 training rows per well, all eligible regression
