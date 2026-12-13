@@ -1,0 +1,92 @@
+{
+  "started_at": "2026-12-13T03:24:22.159386+00:00",
+  "evaluation_revision": "f7f0b22d7e6b6290a56be220c22acfd880edfcb4",
+  "training_revision": "f7f0b22d7e6b6290a56be220c22acfd880edfcb4",
+  "artifact_metadata_sha256": "fc347fc4e501993d5f265c02035972fa9b30ac0ad6e6823ba70272c43ebe562a",
+  "artifact_models_sha256": "b58fa853ca434c9349647d6bb4ac371aa5b7e47d91503d8f4869aa5e6a191764",
+  "archive_sha256": "e996c8466f2d0dc7116daa71485cc90c31fcfac6345a5bb33165026478b642e9",
+  "evaluator_sha256": "c094b1eab526c2b9417aea12c751e7df1d42ae4c3223d1b87d7a7fa46565926e",
+  "final_test_scored": true,
+  "protocol_id": "expanded-v2",
+  "scoring_policy": {
+    "classification": "capped eligible reserved rows per well",
+    "classification_rows_per_well": 100,
+    "regression": "all eligible reserved rows",
+    "sampling_seed": 577
+  },
+  "selected_regressor": "tree",
+  "tree_beats_median_pooled_mae": true,
+  "paired_well_mae_differences": {
+    "linear": {
+      "wells": 20,
+      "tree_better_wells": 16,
+      "median_difference": -1.1207930575926395,
+      "minimum_difference": -3.3331255084610483,
+      "maximum_difference": 1.3700091280732911
+    },
+    "median_baseline": {
+      "wells": 20,
+      "tree_better_wells": 20,
+      "median_difference": -10.749113267038517,
+      "minimum_difference": -37.172099778105405,
+      "maximum_difference": -1.0025170941739878
+    },
+    "forest": {
+      "wells": 20,
+      "tree_better_wells": 3,
+      "median_difference": 0.4816160529477269,
+      "minimum_difference": -1.9658072005678413,
+      "maximum_difference": 1.0986765492622315
+    },
+    "boosting": {
+      "wells": 20,
+      "tree_better_wells": 4,
+      "median_difference": 0.44396944182642706,
+      "minimum_difference": -3.1149010821104213,
+      "maximum_difference": 1.351074939999327
+    }
+  },
+  "equal_weight_well_mae": {
+    "boosting": 8.101247588970235,
+    "forest": 8.145051548019984,
+    "linear": 9.402272290935487,
+    "mean_baseline": 23.35880187504111,
+    "median_baseline": 22.96025178781472,
+    "pca2_linear": 9.320565726432958,
+    "tree": 8.488462116289957
+  },
+  "interpretation": "fixed held-out evaluation; no model reselection",
+  "coverage": [
+    {
+      "task": "regression",
+      "raw_rows": 223552,
+      "raw_wells": 20,
+      "eligible_rows": 172672,
+      "scored_rows": 172672,
+      "sampling_omitted_rows": 0,
+      "scoring_population": "all eligible reserved rows",
+      "scored_ids_sha256": "41c4966f02537d7bc32352c24638e69c047a5711a5a5d2474231a235ea045e7a",
+      "eligible_wells": 20,
+      "excluded_rows": 50880,
+      "supported_rows": 172547,
+      "unsupported_rows": 125,
+      "zero_eligible_wells": []
+    },
+    {
+      "task": "classification",
+      "raw_rows": 223552,
+      "raw_wells": 20,
+      "eligible_rows": 174241,
+      "scored_rows": 2000,
+      "sampling_omitted_rows": 172241,
+      "scoring_population": "capped eligible reserved rows per well",
+      "scored_ids_sha256": "aa66d3a05f2c8407c6e7dca6ee4feb38254f1ebd23dd5f0bee5062506f4db381",
+      "eligible_wells": 20,
+      "excluded_rows": 49311,
+      "supported_rows": 1998,
+      "unsupported_rows": 2,
+      "zero_eligible_wells": []
+    }
+  ],
+  "completed_at": "2026-12-13T03:24:29.386539+00:00"
+}

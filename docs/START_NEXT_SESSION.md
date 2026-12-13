@@ -1,7 +1,7 @@
 # Resume the FORCE project
 
-Current milestone: feature/expanded-evaluation. Read SESSION_CHECKPOINT.md and
-EVALUATION_PLAN.md. Merge the freeze after CI; pull clean main before any fitting.
-Next create a new v2 artifact, inspect convergence/identity, then score reserved
-wells once under the frozen rules into a new directory. Preserve all prior bundles.
-Finish final results notebook/model card, documentation and fresh-clone checks.
+Current milestone: feature/final-results. Read SESSION_CHECKPOINT.md and MODEL_CARD.md.
+Reserved evaluation is complete; do not tune or rescore. Merge final reporting,
+then verify a fresh clone and final CI, review submission claims and clean main.
+Notebook09 reads reports/final_v2 without raw data or model loading.
+Preserve original model/evaluation directories; aggregate evidence is tracked.
