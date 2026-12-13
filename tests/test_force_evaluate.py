@@ -6,7 +6,14 @@ import pytest
 
 from dsm_project.data.force import LITHOLOGY, validate_measurements
 from dsm_project.experiments.force_evaluate import score_reserved
-from dsm_project.experiments.force_final import MODEL_NAMES
+from dsm_project.experiments.force_final import (
+    MODEL_NAMES,
+    PROTOCOL_ID,
+    SCHEMA_VERSION,
+    SEED,
+    TRAINING_CAP,
+    scoring_policy,
+)
 
 
 class FixedModel:
@@ -44,6 +51,11 @@ def fixture():
     }
     bounds = {"GR": [0, 10], "RHOB": [1, 3], "NPHI": [0, 1]}
     metadata = {
+        "schema_version": SCHEMA_VERSION,
+        "protocol_id": PROTOCOL_ID,
+        "scoring_policy": scoring_policy(),
+        "rows_per_well": TRAINING_CAP,
+        "sampling_seed": SEED,
         "reserved_wells": ["test-a", "test-b"],
         "development_wells": ["dev"],
         "classification_threshold": 0.5,
@@ -167,3 +179,40 @@ def test_command_saves_complete_report_without_overwriting(tmp_path, monkeypatch
     )
     with pytest.raises(FileExistsError):
         module.evaluate_artifact(artifact, output)
+
+
+def test_classification_sampling_is_shared_fixed_and_label_independent():
+    frame, models, metadata = fixture()
+    repeated = pd.concat(
+        [
+            frame.assign(
+                DEPTH_MD=frame.DEPTH_MD + 10 * i,
+                observation_id=frame.observation_id + f":{i}",
+            )
+            for i in range(120)
+        ],
+        ignore_index=True,
+    )
+    first = score_reserved(repeated, models, metadata)
+    altered = repeated.copy()
+    altered.loc[(altered.WELL != "dev") & altered.sandstone.notna(), "sandstone"] = 0
+    second = score_reserved(altered.sample(frac=1, random_state=9), models, metadata)
+    table = first["predictions"]["classification"]
+    assert table.groupby("WELL").size().tolist() == [100, 100]
+    assert (
+        table.observation_id.tolist()
+        == second["predictions"]["classification"].observation_id.tolist()
+    )
+    assert set(MODEL_NAMES["classification"]).issubset(table.columns)
+    coverage = {row["task"]: row for row in first["coverage"]}
+    assert coverage["classification"]["eligible_rows"] == 360
+    assert coverage["classification"]["scored_rows"] == 200
+    assert coverage["classification"]["sampling_omitted_rows"] == 160
+    assert coverage["regression"]["scored_rows"] == 360
+
+
+def test_changed_scoring_cap_is_rejected():
+    frame, models, metadata = fixture()
+    metadata["scoring_policy"]["classification_rows_per_well"] = 250
+    with pytest.raises(ValueError, match="scoring policy"):
+        score_reserved(frame, models, metadata)

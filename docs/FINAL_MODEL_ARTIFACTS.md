@@ -1,3 +1,10 @@
+> December 12 amendment: the following v1 record is historical. Current code
+> implements schema 2 / expanded-v2 as specified in EVALUATION_PLAN.md: seven
+> regressors, five classifiers, 100 training rows per well, all eligible regression
+> test rows and up to 100 classification test rows per well. Use a new artifact
+> directory after the freeze is committed. No reserved scoring occurred in this
+> preparation milestone; do not interpret old convergence facts as v2 evidence.
+
 # Frozen candidate artifacts
 
 Owner: Liam Mora. November 26, 2026.

@@ -1,8 +1,7 @@
 # Resume the FORCE project
 
-Read SESSION_CHECKPOINT.md and REQUIREMENTS_AUDIT.md.
-Current branch: feature/final-submission-audit. Verify merge status first.
-Next milestone: expanded final evaluation protocol and aligned runner tests.
-Reserved score access remains closed until that record is committed.
-Preserve v1; final models need a new immutable artifact version.
-Finish final results/model card, final documentation and fresh-clone checks.
+Current milestone: feature/expanded-evaluation. Read SESSION_CHECKPOINT.md and
+EVALUATION_PLAN.md. Merge the freeze after CI; pull clean main before any fitting.
+Next create a new v2 artifact, inspect convergence/identity, then score reserved
+wells once under the frozen rules into a new directory. Preserve all prior bundles.
+Finish final results notebook/model card, documentation and fresh-clone checks.

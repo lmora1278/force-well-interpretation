@@ -42,15 +42,16 @@ Users or Linux home). This limited scan is not a credential-security guarantee.
 Do not commit environments, raw archives or generated model bundles. No existing
 local data, historical model bundles or course source files were deleted.
 
-## Final evaluation remains blocked by protocol work
+## Evaluation amendment prepared December 12
 
-The old EVALUATION_PLAN.md and final runners cover seven candidates and an earlier
-three-method scientific scope. They cannot be treated as the expanded freeze.
+EVALUATION_PLAN.md and the final runners now specify expanded-v2 with seven
+regressors and five classifiers. This preparation must be committed and merged
+before final artifact creation or reserved scoring.
 The old v1 bundle is preserved historical evidence, not the final submission model.
 No final-results directory was observed in the local artifacts inventory during
 this audit. No reserved scoring was performed in this milestone.
 
-Next record, before score access:
+The expanded record now fixes:
 
 - Fixed final regression/classification candidates and their exact parameters.
 - Primary demonstration choice based only on development evidence; preserve all
@@ -61,7 +62,7 @@ Next record, before score access:
 - Fixed metrics, well/rock summaries, support diagnostics and artifact version.
 - Custom PCA in any final PCA pipeline; clustering may remain development-only.
 
-Then amend the fitter/evaluator, test boundaries synthetically, save a new immutable
+After synthetic verification and merge, save a new immutable
 bundle, score the reserved wells and write the final results notebook/model card.
 Do not weaken source-integrity checks to load obsolete artifacts.
 

@@ -1,6 +1,7 @@
 """Evaluate saved fixed candidates on reserved wells; never fit or select models."""
 
 import argparse
+import hashlib
 import json
 import subprocess
 from datetime import UTC, datetime
@@ -13,17 +14,22 @@ from dsm_project.config import load_config
 from dsm_project.data import load_project_dataset
 from dsm_project.data.force import FEATURES, LITHOLOGY, eligible_rows
 from dsm_project.experiments.force_final import (
+    CLASSIFICATION_SCORE_CAP,
     MODEL_NAMES,
+    SEED,
     file_hash,
     load_candidates,
     support_mask,
+    validate_protocol,
 )
+from dsm_project.experiments.force_linear import sample_training_wells
 from dsm_project.experiments.force_logistic import classification_metrics
 from dsm_project.experiments.force_robustness import regression_metrics
 
 
 def score_reserved(frame, models, metadata):
     """Produce metrics and row predictions using only reserved task-eligible rows."""
+    validate_protocol(metadata)
     reserved = set(metadata["reserved_wells"])
     development = set(metadata["development_wells"])
     if not reserved or reserved & development:
@@ -41,7 +47,14 @@ def score_reserved(frame, models, metadata):
     heldout = frame.loc[frame.WELL.isin(reserved)].copy()
     coverage, scores, predictions = [], [], {}
     for task, candidates in models.items():
-        valid = eligible_rows(heldout, task).reset_index(drop=True)
+        eligible = eligible_rows(heldout, task)
+        valid = (
+            sample_training_wells(
+                eligible, rows_per_well=CLASSIFICATION_SCORE_CAP, seed=SEED
+            )
+            if task == "classification"
+            else eligible.sort_values(["WELL", "DEPTH_MD"])
+        ).reset_index(drop=True)
         if valid.empty:
             raise ValueError(f"No eligible reserved rows for {task}")
         supported = support_mask(
@@ -52,9 +65,15 @@ def score_reserved(frame, models, metadata):
                 "task": task,
                 "raw_rows": len(heldout),
                 "raw_wells": len(reserved),
-                "eligible_rows": len(valid),
+                "eligible_rows": len(eligible),
+                "scored_rows": len(valid),
+                "sampling_omitted_rows": len(eligible) - len(valid),
+                "scoring_population": metadata["scoring_policy"][task],
+                "scored_ids_sha256": hashlib.sha256(
+                    "\n".join(sorted(valid.observation_id)).encode()
+                ).hexdigest(),
                 "eligible_wells": valid.WELL.nunique(),
-                "excluded_rows": len(heldout) - len(valid),
+                "excluded_rows": len(heldout) - len(eligible),
                 "supported_rows": int(supported.sum()),
                 "unsupported_rows": int((~supported).sum()),
                 "zero_eligible_wells": sorted(reserved - set(valid.WELL)),
@@ -119,7 +138,7 @@ def score_reserved(frame, models, metadata):
     well = metrics.query("task == 'regression' and kind == 'well'")
     paired = well.pivot(index="slice", columns="model", values="mae")
     differences = {}
-    for comparison in ("linear", "median_baseline"):
+    for comparison in ("linear", "median_baseline", "forest", "boosting"):
         delta = paired.tree - paired[comparison]
         differences[comparison] = {
             "wells": len(delta),
@@ -133,6 +152,8 @@ def score_reserved(frame, models, metadata):
     )
     summary = {
         "final_test_scored": True,
+        "protocol_id": metadata["protocol_id"],
+        "scoring_policy": metadata["scoring_policy"],
         "selected_regressor": "tree",
         "tree_beats_median_pooled_mae": bool(
             pooled.loc["tree", "mae"] < pooled.loc["median_baseline", "mae"]

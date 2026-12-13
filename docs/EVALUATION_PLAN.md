@@ -1,139 +1,138 @@
-> December 8 update: see FINAL_RUBRIC_ALIGNMENT.md and FINAL_PROJECT_GUIDE.txt.
-> The new explicit algorithm list supersedes the earlier bounded method scope.
-> Do not open reserved-test scores until the expanded evaluation protocol is recorded.
+# Expanded final evaluation protocol — v2
 
-# Final evaluation protocol
+Owner: Liam Mora. Prepared December 12, 2026.
+Protocol ID: expanded-v2. Artifact schema: 2.
+Status: pre-score freeze, effective after this milestone is committed and merged.
+No reserved-well scores were produced while preparing this protocol. It supersedes
+the narrower November protocol; Git history preserves that decision record and
+the local v1 bundle remains untouched. FINAL_PROJECT_GUIDE.txt defines the rubric.
 
-Owner: Liam Mora. Prepared November 25, 2026.
-Status: pre-test decision record; effective when this milestone is committed
-and merged. No reserved-well scores were produced while preparing this document.
-This record freezes the scientific evaluation, not a claim of rubric completion
-or approval for operational use. Record any amendment before opening test scores.
+## Scientific questions and prior selection
 
-## Question, targets and evidence
+Reconstruct DTC (microseconds/ft) using GR, RHOB and NPHI in unseen wells. Compare
+transparent and nonlinear models, and describe differences across wells and rock
+labels. Supporting classification screens code 30000 sandstone against all other
+observed codes, including mixed sandstone/shale. Targets, wells and depths never
+enter predictors. PCA/clustering investigations remain development evidence;
+clustering is not a lithology predictor and requires no invented DBSCAN inference.
 
-Retain PROJECT_OVERVIEW.md: reconstruct DTC from GR, RHOB and NPHI in unseen
-wells, compare simple and nonlinear predictions, and diagnose well/rock variation.
-Supporting classification is code 30000 versus all other observed lithology
-codes, including mixed sandstone/shale. PCA remains supporting analysis.
-No new targets, predictors or algorithm families are introduced by this protocol.
+Retain the previously selected depth 4/minimum-leaf 50 tree as the primary sonic
+demonstration. Its advantage over linear was examined over five development splits;
+it is also interpretable. The later forest/boosting comparison improved sampled
+development MAE but is not a reason to erase that prespecified primary analysis.
+Report both ensembles prominently as fixed secondary comparisons. No model will
+be reselected after inspecting final scores. No primary classifier is promoted;
+all classifiers remain exploratory, threshold 0.5 throughout.
 
-Select the custom squared-error tree for the primary sonic demonstration:
-max_depth=4, min_samples_leaf=50. It beat linear pooled validation MAE on all
-five development splits. Keep the failures visible: one split had worse RMSE,
-some wells favor linear, and code 90000 underperformed the median baseline.
-This is a development-based selection, not proof of final superiority.
+## Immutable population and preprocessing
 
-Keep custom linear regression as the simpler comparison and both constant
-baselines. Keep PCA2-linear as a fixed supporting comparison, not a route to
-select a new winner after viewing test results. Logistic screening retains
-threshold 0.5 and its exploratory status because development recall was low.
+Use the original audited archive SHA256 and 20-well reserved manifest. Exclude
+reserved wells before training eligibility, sampling or preprocessing. Final
+training uses all 78 development wells, including former validation wells.
+Regression requires complete GR/RHOB/NPHI/DTC; classification requires complete
+predictors and an observed lithology. No target imputation, test-driven clipping,
+new feature engineering, label-based sampling or replacement wells is allowed.
 
-## Immutable data boundary
+For each task, sample up to 100 eligible rows per development well with seed 577
+using the existing sorted well/depth sampling function. This replaces the earlier
+250-row final-training cap and matches the latest shared-sample comparisons.
+Every candidate within a task receives identical rows. Record counts, well lists,
+sample fingerprints, training ranges and fitted preprocessing. The cap balances
+wells differently from full-row weighting and can underrepresent rare intervals.
 
-Use the archive and SHA256 in configs/reserved_wells.json and the existing
-validated adapter. The manifest's 20 wells are the only final-test wells.
-The other 78 are final fitting data; they include all prior development wells.
-Split whole wells before eligibility filtering. Assert disjoint identities and
-persist the well lists. Never replace reserved wells based on sample size or score.
+## Frozen candidates
 
-Regression requires finite observed GR, RHOB, NPHI and DTC. Classification
-requires the same inputs and an observed lithology label. Do not impute targets.
-Use existing validation rules without new test-driven clipping or outlier removal.
-Report raw and eligible row/well counts and exclusions separately for each task.
-Preserve missing lithology as an explicit regression diagnostic slice if present.
-
-## Final fitting, fixed before test scoring
-
-Refit on all 78 development wells using sample_training_wells with seed 577
-and a cap of 250 eligible rows per well, separately by task. This differs from
-the earlier 58-well training fits; record final sample counts and sorted-ID hashes.
-Do not reuse validation-fitted objects or expand the sample cap after seeing scores.
-All candidates for a task use the identical final training sample.
-
-| Candidate | Fixed procedure |
+| Task/candidate | Procedure |
 | --- | --- |
-| Mean baseline | Mean of sampled development DTC |
-| Median baseline | Median of sampled development DTC |
-| Linear | StandardScaler then LectureLinearRegressor; learning_rate=0.05, max_iterations=5000, tolerance=1e-7 |
-| Tree (selected sonic candidate) | SquaredErrorTreeRegressor; depth 4, minimum leaf 50; no scaling |
-| PCA2-linear (supporting) | StandardScaler, PCA(2, full SVD), same linear estimator |
-| Prior classification baseline | DummyClassifier(strategy="prior"), decision threshold 0.5 |
-| Logistic | StandardScaler then BatchLogisticClassifier; learning_rate=0.2, max_iterations=20000, tolerance=1e-7, threshold=0.5; no regularization or class weighting |
+| Regression mean/median baselines | Constant from the same sampled training DTC |
+| Linear | StandardScaler then custom LectureLinearRegressor: learning_rate=0.05, max_iterations=5000, gradient tolerance=1e-7 |
+| Tree, primary | Custom SquaredErrorTreeRegressor: max_depth 4, min_samples_leaf 50, all features |
+| PCA2-linear | StandardScaler, custom CenteredPCA(2), same custom linear estimator |
+| Forest | Custom BootstrapForestRegressor: 30 trees, depth 5, leaf 20, max_features=2 per node, seed 577 |
+| Boosting | Custom ResidualBoostingRegressor: 50 stages, learning_rate=0.1, depth 2, leaf 20 |
+| Classification prior | DummyClassifier prior from the same sample |
+| Logistic | StandardScaler then custom BatchLogisticClassifier: learning_rate=0.2, max_iterations=20000, gradient tolerance=1e-7, threshold 0.5 |
+| Gini tree | Custom GiniTreeClassifier: max_depth 4, min_samples_leaf 20 |
+| KNN | StandardScaler then custom KNNClassifier: 15 neighbors, uniform votes, batch_size=128 |
+| Neural network | StandardScaler then custom BinaryMLPClassifier: 8 hidden units, learning_rate=0.05, max_iter=2000, training-loss tolerance=1e-7, seed 577 |
 
-Fit scalers, PCA axes and all other learned quantities only on the relevant
-development sample. Use zero initialization and existing stopping rules.
-Require convergence for iterative fits before opening the test scoring step.
-If fitting fails, diagnose using development data, record a protocol amendment,
-and commit it before proceeding. Do not silently replace a failed candidate.
+No PCA whitening, class weighting, regularization or hyperparameter search is
+added. Exact estimator parameters and class identities are saved in metadata.
+Linear, PCA-linear and logistic must converge under their existing criteria before
+artifact creation. The neural network is explicitly a finite-budget candidate:
+save and report its actual convergence flag, update count and final training loss.
+Nonconvergence is a limitation, not a hidden pass; no test-guided budget extension
+is allowed. Invalid/nonfinite fitting still fails. Different convergence criteria
+across estimators are not interchangeable.
 
-## Metrics and reporting
+## Fixed scoring populations
 
-Primary regression comparison is pooled MAE in microseconds per foot, consistent
-with actual tree selection. Report RMSE and signed bias as secondary measures.
-The earlier configs/force.toml metric field says root_mean_squared_error; it did
-not control the dedicated tree runner's MAE selection. Align that field with MAE
-in the final-runner implementation before scoring, preserving historical reports.
+Regression: all eligible rows of the 20 reserved wells, identical for all seven
+regressors. Classification: up to 100 eligible rows per reserved well, seed 577,
+identical for all five classifiers. This bounds exact KNN cost (training rows
+times query rows) while retaining whole-well separation. Sampling uses well/depth
+order and the fixed seed, never outcome values or predictions. Missing labels
+affect eligibility only. Do not compare sampled classification numbers with older
+full-validation numbers as if populations were identical.
 
-Score all eligible reserved rows once with the fixed candidate set. Report
-pooled errors, each well's errors and equal-weight mean well MAE. Report the
-paired per-well tree-minus-linear and tree-minus-median differences, their
-median, range and the number of wells favoring the tree. These are descriptive
-variation summaries, not row-independent confidence intervals. No p-value or
-population confidence claim is required from only 20 potentially related wells.
-Report lithology-slice MAE, RMSE, bias and support in rows and distinct wells.
-Label small slices as limited evidence; do not hide failures or retune on them.
+Coverage records raw, eligible and scored counts, sampling omissions, wells with
+no eligible rows, support coverage and sorted scored-ID fingerprints. Saved
+prediction tables identify every scored observation. In classification, all
+pooled/per-well/rock/support metrics refer to the capped sample, not the full
+eligible population. In regression they refer to all eligible reserved rows.
 
-For classification report prevalence, accuracy, balanced accuracy, precision,
-recall, average precision, log loss, Brier score and the fixed-order confusion
-matrix. Include the prior baseline, per-well support and rock-type flag rates.
-Use existing metric conventions: undefined single-class quantities are null,
-not fabricated zeros; distinguish zero predicted-positive precision from absent
-positive-class recall. Do not claim calibrated probabilities or optimize a new
-threshold on test labels.
+## Metrics and variability
 
-## Supported-input policy and demonstration gate
+Regression primary metric: pooled MAE in microseconds/ft; also RMSE and signed
+bias (prediction minus observation). Report per-well MAE, equal-weight mean well
+MAE, rock slices with row/well counts, and nonpositive prediction counts. For
+the fixed primary tree, summarize paired per-well differences against linear,
+median, forest and boosting: median/range and count favoring the tree. These
+are descriptive variability summaries, not independent-row confidence intervals.
 
-The future interface must require named GR, RHOB and NPHI values with displayed
-units (gAPI, g/cm3, fraction). Reject missing, nonnumeric or nonfinite values
-and unexpected fields. Do not silently reorder inputs, impute or clip them.
-For each served task, store feature minima/maxima from its final training sample;
-refuse predictions outside that rectangular envelope as unsupported. Negative
-NPHI values are not automatically invalid when present in the training envelope.
-Being inside marginal ranges is not proof of joint support or reliable prediction.
+Classification: prevalence, accuracy, balanced accuracy, precision, recall,
+average precision, log loss, Brier score and confusion counts in class order 0/1.
+Report per-well and rock-type flag rates with support. Undefined single-class
+quantities remain null; distinguish undefined recall from zero positive predictions.
+No threshold tuning or calibration is performed on test labels. Preserve poor
+KNN log loss and any neural nonconvergence rather than only reporting ranking gains.
 
-To avoid selectively flattering final accuracy, primary test metrics cover all
-eligible rows, including out-of-envelope rows. Separately report supported
-coverage and metrics inside/outside the training-defined envelope, including
-empty-subset counts. Do not narrow the envelope after seeing test results.
-This gate is a conservative demonstration policy, not a physical safety boundary.
+## Support and interpretation
 
-If the selected tree fails to beat the median baseline on pooled test MAE,
-retain the negative result and do not present it as a validated reconstruction
-tool. Do not switch winners on test evidence. Even if it beats the baseline,
-the interface remains an educational, analyst-reviewed demonstration without
-a domain-established acceptable error tolerance. Suppress nonfinite outputs;
-nonpositive sonic estimates must be reported as invalid, not silently corrected.
-The classifier remains exploratory regardless of test performance. No oil,
-reserves, drilling or autonomous geological decisions are supported.
+Store marginal inclusive feature minima/maxima from each task's training sample.
+Primary metrics include every row in that task's fixed scoring population,
+including out-of-range inputs; separately report inside/outside range metrics.
+Bounds are diagnostics, not a joint-density guarantee or a physical safety limit.
+Negative NPHI is not automatically rejected if observed in training. Never change
+the envelope or hide unsupported cases after opening scores.
 
-## Execution and provenance gates
+If the tree fails to beat the median baseline on pooled MAE, retain the failure
+and do not present it as validated reconstruction. Do not substitute the test
+winner as the selected model. Even success is educational evidence from this
+collection, not proof of acceptable operational error or transfer to other basins.
+The classifier does not detect hydrocarbons. No deployed API/UI or operational
+monitoring claim follows from these offline results.
 
-1. Merge this protocol and record its commit ID.
-2. Implement the final fitter/evaluator, artifact metadata and input policy.
-   Test them on synthetic fixtures and development data only. Verify reserved
-   labels cannot affect fitting, preprocessing, sample selection or support bounds.
-3. Complete the project-specific product/dataset contracts. Record source revision,
-   lockfile/configuration hashes, archive hash, well/sample identities, estimator
-   parameters, fitted preprocessing, convergence and model-file hash.
-4. Save and verify the immutable fitted candidates before scoring. The demo must
-   load the selected evaluated artifact rather than silently train another model.
-5. Execute the fixed final evaluation and preserve every candidate's predictions,
-   scores, coverage and failures. Produce a final report/notebook and model card.
-6. Complete API/UI, operations exercise, clean-clone checks, release and presentation.
+## Artifact and execution gates
 
-One-time means no test-guided model selection. A reproducibility rerun may use
-the same frozen inputs and code; record it. If an implementation defect requires
-correction after score access, preserve the original result, explain the defect,
-record the corrected revision and disclose test reuse in the scientific report.
-Do not pass a corrected rerun off as a newly untouched holdout.
+1. Commit and merge this protocol and its aligned fitter/evaluator tests.
+2. At clean identifiable source, fit candidates without reserved scoring into a
+   new directory such as artifacts/force_final/v2. Never overwrite v1 or any bundle.
+3. Save schema/protocol ID, candidate identities/parameters, training fingerprints,
+   preprocessing/support/convergence, source revision, source/config/lock/protocol
+   hashes, archive hash, runtime packages and serialized model checksum.
+4. Verify bundle integrity and frozen policy before deserializing trusted local
+   files or scoring. Schema 1 bundles are rejected by this v2 runner. Source/hash
+   compatibility checks remain strict; do not bypass them to reuse v1.
+5. At clean compatible source, reserve a new output directory and write STARTED
+   before score access. Predict only; no fitting/selection. Save all candidates'
+   predictions, coverage, metrics, final report and completion checksums.
+6. Produce final results notebook/model card, review claims and reproduce from
+   the final committed revision. Update README and submission evidence.
+
+One-time evaluation means no test-guided tuning or selection. Any reproducibility
+rerun or necessary correction must preserve prior output and explicitly record
+test reuse and the reason. A failed/incomplete run is not erased. Historical
+product/interface plans do not add API/UI or oral-defense requirements to the
+explicit final rubric. This offline evaluation and its limitations are the
+submission evidence.
