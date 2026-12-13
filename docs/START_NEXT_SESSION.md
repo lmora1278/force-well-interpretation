@@ -1,7 +1,9 @@
 # Resume the FORCE project
 
-Current milestone: feature/final-results. Read SESSION_CHECKPOINT.md and MODEL_CARD.md.
-Reserved evaluation is complete; do not tune or rescore. Merge final reporting,
-then verify a fresh clone and final CI, review submission claims and clean main.
-Notebook09 reads reports/final_v2 without raw data or model loading.
-Preserve original model/evaluation directories; aggregate evidence is tracked.
+Read SESSION_CHECKPOINT.md and SUBMISSION_VERIFICATION.md.
+Final evaluation/reporting and fresh-copy checks are complete.
+Finish the documentation-only verification PR, synchronize main and confirm
+clean status and passing CI. Then submit the GitHub repository link through the
+professor's specified channel. No oral defense is listed in the final guide.
+Do not retrain, tune or rescore reserved wells. Preserve original local v2 artifacts.
+Notebook 09 reproduces the report from committed aggregates without raw data.
