@@ -3,13 +3,45 @@
 Reference: Randy Davila, Lecture 10, gradient-descent-from-functions-to-neuron.
 """
 
+from __future__ import annotations
+
+from numbers import Real
+from typing import Self
+
 import numpy as np
+from numpy.typing import ArrayLike, NDArray
 from sklearn.base import BaseEstimator, RegressorMixin
 from sklearn.utils.validation import check_array, check_is_fitted, check_X_y
 
 
-def mse_and_gradient(features, targets, weights, bias):
-    """Return MSE and its weight/bias derivatives at the supplied parameters."""
+def mse_and_gradient(
+    features: NDArray[np.float64],
+    targets: NDArray[np.float64],
+    weights: NDArray[np.float64],
+    bias: float,
+) -> tuple[float, NDArray[np.float64], float]:
+    """Return full mean-squared error and analytic derivatives.
+
+    Parameters
+    ----------
+    features : ndarray of shape (n_samples, n_features)
+        Finite design, validated by the calling fit routine.
+    targets : ndarray of shape (n_samples,)
+        Finite response values.
+    weights : ndarray of shape (n_features,)
+        Current coefficients.
+    bias : float
+        Current intercept.
+
+    Returns
+    -------
+    loss : float
+        Mean squared error, without a one-half factor.
+    weight_gradient : ndarray
+        Coefficient derivative.
+    bias_gradient : float
+        Intercept derivative.
+    """
     residual = features @ weights + bias - targets
     return (
         float(np.mean(residual**2)),
@@ -37,13 +69,36 @@ class LectureLinearRegressor(RegressorMixin, BaseEstimator):
     the solution short of least squares; inspect converged_ and gradient_norm_.
     """
 
-    def __init__(self, learning_rate=0.05, max_iterations=5000, tolerance=1e-7):
+    def __init__(
+        self,
+        learning_rate: float = 0.05,
+        max_iterations: int = 5000,
+        tolerance: float = 1e-7,
+    ) -> None:
         self.learning_rate = learning_rate
         self.max_iterations = max_iterations
         self.tolerance = tolerance
 
-    def fit(self, X, y):
-        """Fit validated finite observations and retain initial/final MSE history."""
+    def fit(self, X: ArrayLike, y: ArrayLike) -> Self:
+        """Fit validated finite observations and retain initial/final MSE history.
+
+        Parameters
+        ----------
+        X : array-like of shape (n_samples, n_features)
+            Complete finite numeric features.
+        y : array-like of shape (n_samples,)
+            Finite numeric response values.
+
+        Returns
+        -------
+        self
+            Fitted estimator; learned state uses trailing-underscore attributes.
+
+        Raises
+        ------
+        ValueError
+            If inputs or controls are invalid.
+        """
         for name in (
             "coef_",
             "intercept_",
@@ -55,7 +110,12 @@ class LectureLinearRegressor(RegressorMixin, BaseEstimator):
         ):
             self.__dict__.pop(name, None)
         X, y = check_X_y(X, y, dtype=float, y_numeric=True)
-        if not np.isfinite(self.learning_rate) or self.learning_rate <= 0:
+        if (
+            isinstance(self.learning_rate, bool)
+            or not isinstance(self.learning_rate, Real)
+            or not np.isfinite(self.learning_rate)
+            or self.learning_rate <= 0
+        ):
             raise ValueError("learning_rate must be finite and positive")
         if (
             isinstance(self.max_iterations, bool)
@@ -63,7 +123,12 @@ class LectureLinearRegressor(RegressorMixin, BaseEstimator):
             or self.max_iterations < 1
         ):
             raise ValueError("max_iterations must be a positive integer")
-        if not np.isfinite(self.tolerance) or self.tolerance < 0:
+        if (
+            isinstance(self.tolerance, bool)
+            or not isinstance(self.tolerance, Real)
+            or not np.isfinite(self.tolerance)
+            or self.tolerance < 0
+        ):
             raise ValueError("tolerance must be finite and nonnegative")
         weights, bias = np.zeros(X.shape[1]), 0.0
         history = []
@@ -90,8 +155,26 @@ class LectureLinearRegressor(RegressorMixin, BaseEstimator):
         self.converged_ = norm <= self.tolerance
         return self
 
-    def predict(self, X):
-        """Return sonic predictions when trained with a sonic response."""
+    def predict(self, X: ArrayLike) -> NDArray:
+        """Return sonic predictions when trained with a sonic response.
+
+        Parameters
+        ----------
+        X : array-like of shape (n_samples, n_features)
+            Complete finite numeric features.
+
+        Returns
+        -------
+        ndarray of shape (n_samples,)
+            Predicted response values.
+
+        Raises
+        ------
+        ValueError
+            If inputs or controls are invalid.
+        NotFittedError
+            If fitting has not completed successfully.
+        """
         check_is_fitted(self, "coef_")
         X = check_array(X, dtype=float)
         if X.shape[1] != self.n_features_in_:
