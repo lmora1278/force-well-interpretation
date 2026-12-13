@@ -16,7 +16,8 @@ FORCE 2020 data, not evidence of oil, reserves or safe drilling decisions.
 applied notebooks. The frozen final evaluation is complete. Start with
 [09 final evaluation](notebooks/09-final-evaluation.ipynb) for results; it runs
 from committed aggregate evidence without the raw archive. Fresh-copy installation,
-build and test verification passed; see [verification record](docs/SUBMISSION_VERIFICATION.md).
+build and test verification passed; see [verification record](docs/SUBMISSION_VERIFICATION.md)
+and the [final rubric audit](docs/FINAL_RUBRIC_AUDIT.md).
 
 ## Final held-out findings
 
