@@ -1,7 +1,3 @@
-> Final rubric-by-rubric review: [FINAL_RUBRIC_AUDIT.md](FINAL_RUBRIC_AUDIT.md).
-> All 259 local tests passed with the field archive; earlier action lists below
-> are retained as historical checkpoints.
-
 > Submission verification update, December 12: final evaluation, notebook 09,
 > model card, aggregate evidence and fresh-copy verification are complete.
 > Fresh-copy test result: 251 passed, 8 skipped, 2 warnings in 100.63 seconds. See [verification record](SUBMISSION_VERIFICATION.md).

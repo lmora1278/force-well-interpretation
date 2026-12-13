@@ -2,13 +2,12 @@
 
 Owner: Liam Mora. Updated December 12, 2026.
 
-Main e44cd14 includes final results and fresh-copy verification. The additional
-requested final rubric audit found no missing required family or blocking issue.
-Full local suite: 259 passed, no skips, two existing warnings. Independently checked
-420 metric rows/2,905 values from saved predictions, with intact original hashes.
-Read FINAL_RUBRIC_AUDIT.md for evidence, limitations and prose corrections.
+Main e44cd14 includes final results and fresh-copy verification.
+The current feature branch contains notebook prose corrections: development-stage
+context, predictor units, PCA notation and final-report spacing. Code cells,
+model settings and evaluation results are unchanged.
 
-Next: save the notebook-prose/audit milestone on feature/final-rubric-audit, push,
-merge after CI passes and synchronize clean main. No experiment code or code cells
-changed. Await December 15 submission instructions; submit the repository link.
-Original v2 models/evaluation remain local and ignored. Do not retrain or rescore.
+Next: commit the documentation cleanup on feature/final-rubric-audit, push and
+merge the notebook-explanation changes after CI passes. Synchronize main and
+verify clean status. Await December 15 submission instructions and submit the
+repository link. Preserve original local v2 artifacts; do not retrain or rescore.
