@@ -1,3 +1,9 @@
+> December 12 scope amendment: the final deliverable is an offline scientific
+> package and notebooks under FINAL_PROJECT_GUIDE.txt. Interface/operations text
+> below is a historical design, not an implemented deployment claim or remaining
+> rubric requirement. EVALUATION_PLAN.md v2 governs candidate settings, scoring
+> populations and support diagnostics and supersedes conflicting earlier details.
+
 # Product contract: FORCE well interpretation
 
 Owner: Liam Mora. Updated November 26, 2026.

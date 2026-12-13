@@ -8,6 +8,8 @@ import pytest
 
 from dsm_project.data.force import FEATURES, LITHOLOGY, validate_measurements
 from dsm_project.experiments.force_final import (
+    MODEL_NAMES,
+    SCHEMA_VERSION,
     fit_candidates,
     load_candidates,
     save_candidates,
@@ -59,7 +61,7 @@ def test_reserved_values_and_input_order_cannot_change_fit(fitted):
     assert metadata["development_wells"] == ["well-0", "well-1", "well-2"]
     assert not metadata["final_test_scored"]
     for task in ("regression", "classification"):
-        assert metadata["tasks"][task]["sample_rows"] == 750
+        assert metadata["tasks"][task]["sample_rows"] == 300
         assert metadata["tasks"][task]["eligible_rows"] == 780
 
 
@@ -153,3 +155,31 @@ def test_force_metric_declarations_agree():
         load_config("configs/force.toml").tasks["regression"]["metric"]
         == "mean_absolute_error"
     )
+
+
+def test_expanded_candidate_identity_and_custom_pca(fitted):
+    from dsm_project.algorithms.student.unsupervised import CenteredPCA
+
+    _, models, metadata = fitted
+    assert metadata["schema_version"] == SCHEMA_VERSION
+    for task in MODEL_NAMES:
+        assert set(models[task]) == MODEL_NAMES[task]
+    assert isinstance(models["regression"]["pca2_linear"].steps[1][1], CenteredPCA)
+    record = metadata["tasks"]["classification"]["models"]["neural_network"][
+        "convergence"
+    ]
+    assert record["policy"] == "fixed budget permitted"
+    assert record["iterations"] <= 2000
+
+
+def test_v1_rejected_before_deserialization(fitted, tmp_path, monkeypatch):
+    _, models, metadata = fitted
+    old = dict(metadata, schema_version=1)
+    output = save_candidates(models, old, tmp_path / "old")
+
+    def forbidden(*args, **kwargs):
+        pytest.fail("Historical schema must be rejected before deserialization")
+
+    monkeypatch.setattr("dsm_project.experiments.force_final.joblib.load", forbidden)
+    with pytest.raises(ValueError, match="schema"):
+        load_candidates(output)

@@ -12,21 +12,71 @@ from pathlib import Path
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.dummy import DummyClassifier
+from sklearn.dummy import DummyRegressor
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
-from dsm_project.algorithms.student.logistic_regression import BatchLogisticClassifier
+from dsm_project.algorithms.student.linear_regression import LectureLinearRegressor
+from dsm_project.algorithms.student.unsupervised import CenteredPCA
 from dsm_project.config import load_config
 from dsm_project.data import load_project_dataset
 from dsm_project.data.force import FEATURES, eligible_rows
+from dsm_project.experiments.force_classification import fit_models as fit_classifiers
+from dsm_project.experiments.force_ensembles import fit_models as fit_regressors
 from dsm_project.experiments.force_linear import sample_training_wells
-from dsm_project.experiments.force_robustness import fit_fixed_regressors
 
 MODEL_NAMES = {
-    "regression": {"mean_baseline", "median_baseline", "linear", "tree", "pca2_linear"},
-    "classification": {"prior_baseline", "logistic"},
+    "regression": {
+        "mean_baseline",
+        "median_baseline",
+        "linear",
+        "tree",
+        "pca2_linear",
+        "forest",
+        "boosting",
+    },
+    "classification": {
+        "prior_baseline",
+        "logistic",
+        "gini_tree",
+        "knn",
+        "neural_network",
+    },
 }
+SCHEMA_VERSION = 2
+PROTOCOL_ID = "expanded-v2"
+TRAINING_CAP = 100
+CLASSIFICATION_SCORE_CAP = 100
+SEED = 577
+
+
+def scoring_policy():
+    """Return a fresh copy of the frozen scoring population specification."""
+    return {
+        "regression": "all eligible reserved rows",
+        "classification": "capped eligible reserved rows per well",
+        "classification_rows_per_well": CLASSIFICATION_SCORE_CAP,
+        "sampling_seed": SEED,
+    }
+
+
+def validate_protocol(metadata):
+    """Reject historical artifacts or changed population/selection policies."""
+    if metadata.get("schema_version") != SCHEMA_VERSION:
+        raise ValueError("Unsupported artifact schema; preserve historical v1")
+    if metadata.get("protocol_id") != PROTOCOL_ID:
+        raise ValueError("Unexpected evaluation protocol")
+    if metadata.get("scoring_policy") != scoring_policy():
+        raise ValueError("Frozen scoring policy differs")
+    if (
+        metadata.get("rows_per_well") != TRAINING_CAP
+        or metadata.get("sampling_seed") != SEED
+    ):
+        raise ValueError("Frozen training sampling policy differs")
+    if metadata.get("selected_regressor") != "tree":
+        raise ValueError("Frozen selected regressor must remain tree")
+    if metadata.get("classification_threshold") != 0.5:
+        raise ValueError("Frozen classification threshold must be 0.5")
 
 
 def file_hash(path):
@@ -52,19 +102,21 @@ def fit_candidates(frame, reserved_wells):
     models, tasks = {}, {}
     for task in MODEL_NAMES:
         eligible = eligible_rows(development, task)
-        sample = sample_training_wells(eligible, rows_per_well=250, seed=577)
+        sample = sample_training_wells(eligible, rows_per_well=TRAINING_CAP, seed=SEED)
         X = sample.loc[:, FEATURES]
         if task == "regression":
-            candidates = fit_fixed_regressors(sample)
+            candidates = fit_regressors(sample)
+            candidates["tree"] = candidates.pop("single_tree")
+            candidates["median_baseline"] = DummyRegressor(strategy="median").fit(
+                X, sample.DTC
+            )
+            candidates["pca2_linear"] = make_pipeline(
+                StandardScaler(), CenteredPCA(2), LectureLinearRegressor()
+            ).fit(X, sample.DTC)
         else:
-            if sample.sandstone.nunique() != 2:
-                raise ValueError("Classification training requires both classes")
-            candidates = {
-                "prior_baseline": DummyClassifier(strategy="prior"),
-                "logistic": make_pipeline(StandardScaler(), BatchLogisticClassifier()),
-            }
-            for model in candidates.values():
-                model.fit(X, sample.sandstone.astype(int))
+            candidates = fit_classifiers(sample)
+        if set(candidates) != MODEL_NAMES[task]:
+            raise ValueError("Candidate factory differs from frozen model set")
         details = {}
         for name, model in candidates.items():
             steps = model.steps if hasattr(model, "steps") else [(name, model)]
@@ -92,15 +144,25 @@ def fit_candidates(frame, reserved_wells):
             estimator = steps[-1][1]
             convergence = None
             if hasattr(estimator, "converged_"):
-                if not estimator.converged_:
+                # The neural network is a prespecified finite-budget comparison.
+                # Other gradient fits must meet their existing stopping criterion.
+                if not estimator.converged_ and name != "neural_network":
                     raise ValueError(
                         f"{task}/{name} did not converge; no artifact saved"
                     )
                 convergence = {
-                    "converged": True,
+                    "converged": bool(estimator.converged_),
                     "iterations": int(estimator.n_iter_),
-                    "gradient_norm": float(estimator.gradient_norm_),
+                    "policy": "fixed budget permitted"
+                    if name == "neural_network"
+                    else "convergence required",
                 }
+                if hasattr(estimator, "gradient_norm_"):
+                    convergence["gradient_norm"] = float(estimator.gradient_norm_)
+                if hasattr(estimator, "loss_history_"):
+                    convergence["final_training_loss"] = float(
+                        estimator.loss_history_[-1]
+                    )
             details[name] = {
                 "steps": settings,
                 "fitted": fitted,
@@ -121,14 +183,16 @@ def fit_candidates(frame, reserved_wells):
             "models": details,
         }
     return models, {
-        "schema_version": 1,
+        "schema_version": SCHEMA_VERSION,
+        "protocol_id": PROTOCOL_ID,
+        "scoring_policy": scoring_policy(),
         "feature_names": list(FEATURES),
         "feature_units": ["gAPI", "g/cm3", "fraction"],
         "development_wells": sorted(wells - reserved),
         "reserved_wells": sorted(reserved),
         "development_rows": len(development),
-        "sampling_seed": 577,
-        "rows_per_well": 250,
+        "sampling_seed": SEED,
+        "rows_per_well": TRAINING_CAP,
         "selected_regressor": "tree",
         "classification_threshold": 0.5,
         "primary_regression_metric": "mean_absolute_error",
@@ -198,7 +262,8 @@ def load_candidates(destination):
     if file_hash(destination / "metadata.json") != complete["metadata_sha256"]:
         raise ValueError("Artifact metadata checksum mismatch")
     metadata = json.loads((destination / "metadata.json").read_text(encoding="utf-8"))
-    if metadata["schema_version"] != 1 or metadata["feature_names"] != list(FEATURES):
+    validate_protocol(metadata)
+    if metadata["feature_names"] != list(FEATURES):
         raise ValueError("Unsupported artifact schema or features")
     if file_hash(destination / "models.joblib") != metadata["models_sha256"]:
         raise ValueError("Artifact model checksum mismatch")
